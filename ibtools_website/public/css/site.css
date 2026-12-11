@@ -198,7 +198,7 @@ button:focus-visible {
 .page-breadcrumbs .breadcrumb a {
 	color: var(--ink-gray-6);
 }
-.page-breadcrumbs:has(.breadcrumb) + main .page-header-wrapper:has(> .page-header > *) {
+.page-breadcrumbs:has(.breadcrumb, .es-breadcrumbs) + main .page-header-wrapper:has(> .page-header > *) {
 	padding-top: 1.25rem;
 }
 

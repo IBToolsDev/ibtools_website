@@ -6,7 +6,7 @@
 
 **The main website of the IBTools organization: its vision, and the suite of free, open-source tools for ministry.**
 
-A [Frappe Framework](https://frappe.io/framework) v16 app (`ibtools_website`) · MIT-0
+A [Frappe Framework](https://frappe.io/framework) app (`ibtools_website`) for Frappe 16 and 17 · MIT-0
 
 </div>
 
@@ -94,15 +94,17 @@ turn themselves, and without JavaScript the tools are a plain row of icons.
 
 ## Installing
 
-Frappe v16 (Python 3.14, Node 24).
+Frappe 16, or Frappe 17 (the `develop` branch), with Python 3.14 and Node 24. The app is built and tested on
+Frappe 16. It also installs on Frappe 17 but has not been tested there yet: report anything that looks wrong.
 
 ```bash
 cd $PATH_TO_YOUR_BENCH
-bench get-app https://github.com/IBToolsDev/ibtools.org --branch main
+bench get-app https://github.com/IBToolsDev/ibtools_website --branch main
 bench --site <site> install-app ibtools_website
 ```
 
-Visitors land on the home page at `/`. A signed-in desk user still lands in the desk.
+Give the website a site of its own: it takes over the site's home page (`/`), About page, navbar and footer.
+Visitors land on the home page; a signed-in desk user still lands in the desk.
 
 ## Contributing
 
