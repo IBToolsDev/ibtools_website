@@ -1,0 +1,43 @@
+{% extends "templates/web.html" %}
+{% from "ibtools_website/templates/includes/ibtools/macros.html" import icon, status_badge, tool_icon %}
+
+{% block header %}
+<p class="t-label">{{ _("The IBTools suite") }}</p>
+<h1>{{ _("Tools") }}</h1>
+<p class="t-dateline">{{ _("{0} tools for ministry, each one free and open source.").format(tools | length) }}</p>
+{% endblock %}
+
+{% block page_content %}
+{%- if tools %}
+<ul class="ibt-catalog">
+	{%- for tool in tools %}
+	<li class="ibt-catalog-entry" style="--tool-color: {{ (tool.brand_color or 'var(--accent)') | e }}">
+		<a class="ibt-catalog-icon" href="{{ tool.url | e }}" tabindex="-1" aria-hidden="true">{{ tool_icon(tool, 88) }}</a>
+		<div class="ibt-catalog-main">
+			<p class="t-label ibt-catalog-category">{{ (tool.category or "") | e }}</p>
+			<h2 class="ibt-catalog-title">
+				<a href="{{ tool.url | e }}">{{ tool.app_name | e }}</a>
+				{{ status_badge(tool) }}
+			</h2>
+			{%- if tool.tagline %}
+			<p class="ibt-catalog-tagline">{{ tool.tagline | e }}</p>
+			{%- endif %}
+			{%- if tool.summary %}
+			<p class="ibt-catalog-summary">{{ tool.summary | e }}</p>
+			{%- endif %}
+			<ul class="ibt-quick-links">
+				<li><a class="ibt-quick-link is-primary" href="{{ tool.url | e }}">{{ _("About {0}").format(tool.app_name | e) }}{{ icon("arrow-right") }}</a></li>
+				{%- for resource in tool.resources if resource.url %}
+				<li><a class="ibt-quick-link" href="{{ resource.url | e }}" rel="noopener">{{ icon(resource.icon) }}{{ resource.label }}</a></li>
+				{%- endfor %}
+			</ul>
+		</div>
+	</li>
+	{%- endfor %}
+</ul>
+{%- else %}
+<div class="ibt-empty">
+	<p class="t-dateline">{{ _("No tools are published yet.") }}</p>
+</div>
+{%- endif %}
+{% endblock %}

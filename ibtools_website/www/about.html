@@ -1,0 +1,77 @@
+{% extends "templates/web.html" %}
+{% from "ibtools_website/templates/includes/ibtools/macros.html" import tool_icon %}
+
+{% block header %}
+<p class="t-label">{{ _("About us") }}</p>
+<h1>{{ title }}</h1>
+{% endblock %}
+
+{% block page_content %}
+<div class="ibt-about">
+	{%- if settings.mission_statement %}
+	<section class="ibt-mission" aria-label="{{ _('Our mission') }}">
+		<p class="t-label">{{ _("Our mission") }}</p>
+		<p class="ibt-mission-text">{{ settings.mission_statement | e }}</p>
+	</section>
+	{%- endif %}
+
+	{%- if settings.about_content %}
+	<section class="ibt-prose ibt-measure">{{ settings.about_content }}</section>
+	{%- endif %}
+
+	{%- if settings.principles %}
+	<section class="ibt-section" aria-labelledby="vision">
+		<h2 id="vision">{{ (settings.vision_title or _("Our vision")) | e }}</h2>
+		{%- if settings.vision_intro %}
+		<p class="ibt-section-intro">{{ settings.vision_intro | e }}</p>
+		{%- endif %}
+		<ol class="ibt-principles">
+			{%- for principle in settings.principles %}
+			<li class="ibt-principle">
+				<span class="t-numeral ibt-principle-number" aria-hidden="true">{{ loop.index }}</span>
+				<h3 class="ibt-principle-title">{{ principle.title | e }}</h3>
+				{%- if principle.description %}<p>{{ principle.description | e }}</p>{% endif %}
+				{%- if principle.scripture %}<p class="t-label ibt-principle-scripture">{{ principle.scripture | e }}</p>{% endif %}
+			</li>
+			{%- endfor %}
+		</ol>
+	</section>
+	{%- endif %}
+
+	{%- if settings.statement_of_faith %}
+	<section class="ibt-section" aria-labelledby="beliefs">
+		<h2 id="beliefs">{{ _("What we believe") }}</h2>
+		<div class="ibt-prose ibt-measure">{{ settings.statement_of_faith }}</div>
+	</section>
+	{%- endif %}
+
+	{%- if tools %}
+	<section class="ibt-section" aria-labelledby="tools">
+		<h2 id="tools">{{ _("What we build") }}</h2>
+		<ul class="ibt-shelf">
+			{%- for tool in tools %}
+			<li>
+				<a href="{{ tool.url | e }}">
+					{{ tool_icon(tool, 64) }}
+					<span class="ibt-shelf-name">{{ tool.app_name | e }}</span>
+					<span class="ibt-shelf-category">{{ (tool.category or "") | e }}</span>
+				</a>
+			</li>
+			{%- endfor %}
+		</ul>
+	</section>
+	{%- endif %}
+
+	<section class="ibt-section ibt-closing">
+		<h2>{{ _("Talk with us") }}</h2>
+		<p>{{ _("Whether you lead a ministry, write code or simply want to know more, we would be glad to hear from you.") }}</p>
+		<div class="ibt-actions">
+			<a class="btn btn-primary btn-lg" href="/contact">{{ _("Contact us") }}</a>
+			<a class="btn btn-default btn-lg" href="/get-involved">{{ _("Get involved") }}</a>
+			{%- if settings.github_url %}
+			<a class="btn btn-default btn-lg" href="{{ settings.github_url | e }}" rel="noopener">{{ _("IBTools on GitHub") }}</a>
+			{%- endif %}
+		</div>
+	</section>
+</div>
+{% endblock %}

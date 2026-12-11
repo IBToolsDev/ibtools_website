@@ -1,0 +1,1616 @@
+/* ==========================================================================
+   IBTools website: the look of the Churchit member app and website ("Order
+   of Service"), applied to Frappe's own website pages. Paper and ink, serif
+   titles over a thick-thin rule, hairlines between entries instead of boxes,
+   quiet buttons, and one accent color for "now" and "do this".
+
+   Colors come only from Frappe's Espresso tokens (palette.css) and --accent.
+   The type and rules are in order_of_service.css, the fonts in fonts.css.
+   Everything IBTools adds is named ibt-*.
+   ========================================================================== */
+
+/* ---- Frappe's older tokens ---------------------------------------------------
+   Frappe's website pages and their Bootstrap parts still read these; each
+   follows the palette, so the dark mode reaches them too. A primary action is
+   ink, as in the member app; the accent never fills a button. */
+:root {
+	--bg-color: var(--surface-base);
+	--fg-color: var(--surface-base);
+	--card-bg: var(--surface-base);
+	--navbar-bg: var(--surface-sidebar);
+	--control-bg: var(--surface-gray-2);
+	--subtle-fg: var(--surface-gray-2);
+	--subtle-accent: var(--surface-gray-1);
+	--heading-color: var(--ink-gray-9);
+	--text-color: var(--ink-gray-8);
+	--text-muted: var(--ink-gray-6);
+	--text-light: var(--ink-gray-5);
+	--border-color: var(--outline-gray-1);
+	--dark-border-color: var(--outline-gray-2);
+	--primary-color: var(--ink-gray-9);
+	--icon-stroke: var(--ink-gray-8);
+}
+
+body {
+	color: var(--ink-gray-8);
+	background-color: var(--surface-base);
+	-webkit-font-smoothing: antialiased;
+}
+
+/* ---- A tool's own page wears its color as the accent ---------------------------
+   --tool-color is the tool's brand color (its page sets it on <body>). Mixed
+   toward the ink so that text in it keeps its contrast on the paper. */
+body.ibt-tool-page {
+	--accent: color-mix(in oklch, var(--tool-color, #9b2f22) 82%, black);
+	/* the washes are mixed where they are declared, so they are declared again with the new accent */
+	--accent-wash: color-mix(in srgb, var(--accent) 8%, transparent);
+	--accent-wash-strong: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+:root[data-theme="dark"] body.ibt-tool-page {
+	--accent: color-mix(in oklch, var(--tool-color, #f18a79) 62%, white);
+	--accent-wash: color-mix(in srgb, var(--accent) 12%, transparent);
+	--accent-wash-strong: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+/* ---- Headings ----------------------------------------------------------------
+   Newsreader for what would be printed. h4 and below stay in Inter: they label
+   what you act on. */
+h1,
+h2,
+h3,
+.h1,
+.h2,
+.h3 {
+	font-family: var(--font-serif);
+	font-weight: 500;
+	color: var(--ink-gray-9);
+	letter-spacing: -0.01em;
+}
+h1,
+.h1 {
+	font-variation-settings: "opsz" 72;
+}
+h2,
+.h2 {
+	font-variation-settings: "opsz" 36;
+}
+h3,
+.h3 {
+	font-variation-settings: "opsz" 24;
+	font-weight: 550;
+}
+h4,
+h5,
+h6 {
+	color: var(--ink-gray-9);
+}
+.page_content h2 {
+	font-size: 1.5rem;
+	line-height: 1.15;
+	margin: 0 0 0.75rem;
+}
+.page_content h3 {
+	font-size: 1.25rem;
+	line-height: 1.25;
+	margin: 0 0 0.5rem;
+}
+@media (min-width: 768px) {
+	.page_content h2 {
+		font-size: 1.75rem;
+	}
+}
+
+/* ---- Links in running text ---------------------------------------------------
+   Ink with a quiet underline that darkens on hover, as in the member app. */
+.ibt-prose a,
+.page_content p > a:not(.btn),
+.contact-content a {
+	color: var(--ink-gray-9);
+	text-decoration: underline;
+	text-decoration-color: var(--outline-gray-4);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+.ibt-prose a:hover,
+.page_content p > a:not(.btn):hover,
+.contact-content a:hover {
+	text-decoration-color: currentColor;
+}
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: var(--radius-2, 5px);
+}
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	border: 0;
+}
+
+/* ---- The masthead -------------------------------------------------------------
+   Every page puts its title in Frappe's .page-header: a label in spaced
+   capitals, a serif title, a dateline, then the thick-thin rule of a printed
+   bulletin. A page without a title (the home page) draws no rule. */
+.page-header-wrapper:has(> .page-header > *) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem 2.5rem;
+	padding-top: 2rem;
+}
+.page-header-wrapper:has(> .page-header > *)::after {
+	content: "";
+	flex: 0 0 100%;
+	height: 6px;
+	margin-top: 0.5rem;
+	border-top: 2px solid var(--ink-gray-8);
+	border-bottom: 1px solid var(--ink-gray-8);
+}
+.page-header h1 {
+	margin: 0;
+	font-size: 2.25rem;
+	line-height: 1.04;
+	letter-spacing: -0.015em;
+	color: var(--ink-gray-9);
+}
+.page-header .t-label {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 0.75rem;
+	margin: 0 0 0.75rem;
+	color: var(--ink-gray-6);
+}
+.page-header .t-dateline {
+	margin: 0.5rem 0 0;
+	color: var(--ink-gray-6);
+}
+.page-header-actions-block {
+	margin-left: 0;
+}
+.page-header-wrapper + .page_content {
+	margin-top: 2.5rem;
+}
+@media (min-width: 768px) {
+	.page-header-wrapper:has(> .page-header > *) {
+		padding-top: 3.5rem;
+	}
+	.page-header-wrapper:has(> .page-header > *)::after {
+		margin-top: 1rem;
+	}
+	.page-header h1 {
+		font-size: 3rem;
+	}
+}
+.page-breadcrumbs .breadcrumb {
+	margin: 1.25rem 0 0;
+	padding: 0;
+	background: none;
+	font-size: var(--text-sm, 0.875rem);
+}
+.page-breadcrumbs .breadcrumb a {
+	color: var(--ink-gray-6);
+}
+.page-breadcrumbs:has(.breadcrumb) + main .page-header-wrapper:has(> .page-header > *) {
+	padding-top: 1.25rem;
+}
+
+/* A page with no title (the home page) keeps no room for one. */
+.page-header-wrapper:not(:has(.page-header > *)):not(:has(.page-header-actions-block)) {
+	display: none;
+}
+.page-header-wrapper:not(:has(.page-header > *)):not(:has(.page-header-actions-block)) + .page_content {
+	margin-top: 0;
+}
+
+/* frappe's <main> has no bottom spacing: give every page the same gap above the footer. */
+.page-content-wrapper > main {
+	padding-bottom: 5rem;
+}
+
+/* ---- Buttons ----------------------------------------------------------------
+   Bootstrap buttons look like frappe-ui's: ink for the one main action, quiet
+   gray for the rest. */
+.btn {
+	border-radius: var(--radius-4, 8px);
+	font-weight: 500;
+	box-shadow: none;
+}
+.btn-lg {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.75rem;
+	padding: 0.5rem 1.25rem;
+	border-radius: var(--radius-5, 10px);
+	font-size: 1rem;
+}
+.btn.btn-primary,
+.btn.btn-primary:focus {
+	color: var(--ink-base);
+	background-color: var(--surface-gray-10);
+	border-color: transparent;
+}
+.btn.btn-primary:hover,
+.btn.btn-primary:not(:disabled):active {
+	color: var(--ink-base) !important;
+	background-color: var(--surface-gray-9) !important;
+	border-color: transparent;
+}
+.btn.btn-default,
+.btn.btn-secondary,
+.btn.btn-light {
+	color: var(--ink-gray-8);
+	background-color: var(--surface-gray-2);
+	border-color: transparent;
+}
+.btn.btn-default:hover,
+.btn.btn-secondary:hover,
+.btn.btn-light:hover {
+	color: var(--ink-gray-9);
+	background-color: var(--surface-gray-3);
+}
+.ibt-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+/* A round icon button: the turntable's controls. */
+.ibt-round-btn {
+	display: inline-grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	color: var(--ink-gray-8);
+	background: var(--surface-gray-2);
+	border: 0;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background-color 0.15s;
+}
+.ibt-round-btn:hover {
+	color: var(--ink-gray-9);
+	background: var(--surface-gray-3);
+}
+
+/* Frappe's lucide icons are drawn with a stroke. */
+.ibt-icon {
+	width: 1.125rem;
+	height: 1.125rem;
+	flex: none;
+	fill: none;
+	stroke: currentColor;
+}
+
+/* ---- Status badges -------------------------------------------------------------
+   Where a tool stands. Statuses wear Frappe's own status colors, never the accent. */
+.ibt-status {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.125rem 0.5rem;
+	border-radius: 999px;
+	font-family: var(--font-family, InterVariable, Inter, sans-serif);
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: 0;
+	text-transform: none;
+	white-space: nowrap;
+	color: var(--ink-gray-7);
+	background-color: var(--surface-gray-2);
+}
+.ibt-status:empty {
+	display: none;
+}
+.ibt-status-available {
+	color: var(--ink-green-7, #166534);
+	background-color: var(--surface-green-2, #dcfce7);
+}
+.ibt-status-preview {
+	color: var(--ink-blue-7, #1e40af);
+	background-color: var(--surface-blue-2, #dbeafe);
+}
+.ibt-status-development {
+	color: var(--ink-amber-7, #92400e);
+	background-color: var(--surface-amber-2, #fef3c7);
+}
+
+/* A quiet aside on the paper, not a colored box. */
+.ibt-note {
+	margin: 0 0 2rem;
+	padding: 0.875rem 1.125rem;
+	border-left: 2px solid var(--accent);
+	background-color: var(--accent-wash);
+	border-radius: 0 var(--radius-4, 8px) var(--radius-4, 8px) 0;
+	color: var(--ink-gray-8);
+}
+
+/* ---- Navbar --------------------------------------------------------------------
+   The running head of the site: the brand set in the serif on the sidebar
+   paper of the member app, a hairline under it, and the page you are on
+   underlined in the accent. */
+.navbar.navbar-light {
+	background: var(--surface-sidebar);
+	border-bottom: 1px solid var(--outline-gray-1);
+}
+.navbar-light .navbar-brand,
+.navbar-light .navbar-brand:hover,
+.navbar-light .navbar-brand:focus {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.625rem;
+	font-family: var(--font-serif);
+	font-variation-settings: "opsz" 24;
+	font-size: 1.3125rem;
+	font-weight: 600;
+	letter-spacing: -0.005em;
+	color: var(--ink-gray-9);
+}
+.ibt-brand-mark {
+	width: 28px;
+	height: 28px;
+	border-radius: 7px;
+}
+.navbar-light .navbar-nav .nav-link {
+	color: var(--ink-gray-7);
+}
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link:focus,
+.navbar-light .navbar-nav .ibt-current > .nav-link,
+.navbar-light .navbar-nav .show > .nav-link {
+	color: var(--ink-gray-9);
+}
+@media (min-width: 992px) {
+	.navbar .navbar-nav .nav-item.ibt-current > .nav-link {
+		box-shadow: inset 0 -2px 0 var(--accent);
+	}
+}
+@media (max-width: 991.98px) {
+	.navbar .navbar-nav .nav-item.ibt-current > .nav-link {
+		font-weight: 600;
+	}
+}
+.navbar-light .navbar-toggler {
+	color: var(--ink-gray-8);
+	border-color: transparent;
+}
+.navbar-light .navbar-toggler .icon {
+	stroke: var(--icon-stroke);
+}
+.dropdown-menu {
+	color: var(--ink-gray-8);
+	background-color: var(--surface-elevation-2, var(--surface-base));
+	border: 1px solid var(--outline-gray-2);
+	border-radius: var(--radius-5, 10px);
+	box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.25);
+}
+.dropdown-item {
+	color: var(--ink-gray-8);
+}
+.dropdown-item:hover,
+.dropdown-item:focus,
+.dropdown-item.active {
+	color: var(--ink-gray-9);
+	background-color: var(--surface-gray-2);
+}
+/* In the menu button's list a dropdown opens as an indented list under its item. */
+@media (max-width: 991.98px) {
+	.navbar-collapse .navbar-nav .nav-item.dropdown {
+		flex-wrap: wrap;
+		height: auto;
+	}
+	.navbar-collapse .dropdown-menu {
+		position: static;
+		float: none;
+		flex-basis: 100%;
+		background-color: transparent;
+		box-shadow: none;
+		border: 0;
+		padding-left: 1rem;
+	}
+}
+
+/* ---- Light/dark switch --------------------------------------------------------
+   theme_mode.js sets data-theme on <html>, which flips the tokens the whole
+   page reads. Moon means "go dark", sun means "go light". The word shows only
+   in the phone menu, where links are listed by name. */
+.theme-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+/* without JavaScript the switch could not switch */
+html:not([data-theme]) .theme-switch {
+	display: none !important;
+}
+.theme-switch .icon {
+	stroke: currentColor;
+	fill: none;
+}
+.theme-switch-sun,
+[data-theme="dark"] .theme-switch-moon {
+	display: none;
+}
+[data-theme="dark"] .theme-switch-sun {
+	display: inline;
+}
+[data-theme="dark"] svg.theme-switch-sun {
+	display: inline-block;
+}
+@media (min-width: 992px) {
+	.theme-switch .theme-switch-text {
+		display: none !important;
+	}
+}
+
+/* ---- Footer ---------------------------------------------------------------------
+   Set on the same sidebar paper as the navbar, under a hairline: the brand on
+   the left (templates/includes/footer/footer_logo_extension.html), the links
+   on the right, the copyright line under both. */
+.web-footer {
+	/* frappe's body is a flex column: without this a tall page squashes the footer */
+	flex-shrink: 0;
+	min-height: 0;
+	margin-top: 0;
+	padding: 2.5rem 0 1.75rem;
+	color: var(--ink-gray-6);
+	background: var(--surface-sidebar);
+	border-top: 1px solid var(--outline-gray-1);
+}
+.web-footer > .container {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 1.5rem 3rem;
+	align-items: center;
+}
+.web-footer .footer-grouped-links:not(:has(.footer-group)) {
+	display: none;
+}
+.web-footer .footer-grouped-links {
+	grid-column: 1 / -1;
+}
+.ibt-footer-brand {
+	display: flex;
+	align-items: center;
+	gap: 0.875rem;
+}
+.ibt-footer-brand img {
+	flex: none;
+	border-radius: 9px;
+}
+.ibt-footer-brand p {
+	margin: 0;
+}
+.ibt-footer-name {
+	font-family: var(--font-serif);
+	font-variation-settings: "opsz" 24;
+	font-size: 1.25rem;
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--ink-gray-9);
+}
+.ibt-footer-line {
+	font-size: 0.875rem;
+	color: var(--ink-gray-6);
+}
+.web-footer .footer-links .row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.5rem 1.5rem;
+	margin: 0;
+}
+.web-footer .footer-links .row > div {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	flex: 0 1 auto;
+	min-width: 0;
+	width: auto;
+	max-width: 100%;
+	padding: 0;
+}
+.web-footer .footer-links .row > div:empty {
+	display: none;
+}
+.web-footer .footer-link {
+	margin: 0;
+	font-weight: 500;
+	color: var(--ink-gray-7);
+}
+.web-footer a:hover {
+	color: var(--ink-gray-9);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+.web-footer .footer-info {
+	grid-column: 1 / -1;
+	margin: 0;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--outline-gray-1);
+	color: var(--ink-gray-6);
+}
+.web-footer .footer-info .row {
+	row-gap: 0.25rem;
+}
+@media (max-width: 767.98px) {
+	.web-footer > .container {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.web-footer .footer-links .row {
+		justify-content: flex-start;
+	}
+	.web-footer .footer-info .footer-col-right {
+		text-align: left;
+	}
+}
+
+/* ---- Muted text -------------------------------------------------------------
+   Bootstrap's own grays fail AA contrast on the paper; follow the palette. */
+body .text-muted {
+	color: var(--ink-gray-6) !important;
+}
+
+/* ---- Sections ------------------------------------------------------------------- */
+.ibt-section {
+	margin-top: 4rem;
+}
+.ibt-section-head {
+	max-width: 44rem;
+	margin-bottom: 2rem;
+}
+.ibt-section-head .t-label {
+	margin: 0 0 0.75rem;
+	color: var(--ink-gray-6);
+}
+.ibt-section-head h2,
+.ibt-home h2 {
+	margin: 0;
+	font-size: 1.875rem;
+	line-height: 1.1;
+}
+@media (min-width: 768px) {
+	.ibt-section-head h2,
+	.ibt-home h2 {
+		font-size: 2.25rem;
+	}
+}
+.ibt-section-intro {
+	max-width: 44rem;
+	margin: 0.75rem 0 0;
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	color: var(--ink-gray-7);
+}
+.ibt-section-intro + .ibt-principles,
+.ibt-section-intro + .ibt-index {
+	margin-top: 2rem;
+}
+.ibt-measure {
+	max-width: 44rem;
+}
+.ibt-prose {
+	font-size: 1.0625rem;
+	line-height: 1.7;
+	color: var(--ink-gray-8);
+}
+.ibt-prose p {
+	margin: 0 0 1rem;
+}
+.ibt-more {
+	margin: 1.25rem 0 0;
+}
+.ibt-more a {
+	color: var(--ink-gray-9);
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-color: var(--outline-gray-4);
+	text-underline-offset: 0.2em;
+}
+.ibt-more a:hover {
+	text-decoration-color: currentColor;
+}
+.ibt-mono {
+	font-family: var(--font-family-monospace, ui-monospace, SFMono-Regular, Menlo, monospace);
+	font-size: 0.875rem;
+}
+
+/* ---- Index rows ------------------------------------------------------------------
+   A list of entries divided by hairlines, the member app's index pages: a mark
+   in front, the title in Inter, a line of text under it. The whole row is a
+   link with a chevron at its end. */
+.ibt-index {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border-top: 1px solid var(--outline-gray-1);
+}
+.ibt-index > li {
+	border-bottom: 1px solid var(--outline-gray-1);
+}
+.ibt-row {
+	display: flex;
+	align-items: center;
+	gap: 1rem 1.25rem;
+	padding: 1.125rem 0.25rem;
+	color: var(--ink-gray-8);
+	text-decoration: none;
+	transition: background-color 0.15s;
+}
+a.ibt-row:hover {
+	color: var(--ink-gray-8);
+	text-decoration: none;
+	background-color: var(--surface-gray-1);
+	box-shadow:
+		-0.75rem 0 0 var(--surface-gray-1),
+		0.75rem 0 0 var(--surface-gray-1);
+}
+a.ibt-row::after {
+	content: "";
+	flex: none;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-inline-end: 0.375rem;
+	border-top: 1.5px solid var(--ink-gray-5);
+	border-right: 1.5px solid var(--ink-gray-5);
+	transform: rotate(45deg);
+}
+a.ibt-row:hover::after {
+	border-color: var(--accent);
+}
+.ibt-row-main {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	min-width: 0;
+}
+.ibt-row-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 0.625rem;
+}
+.ibt-row-title {
+	font-size: 1.125rem;
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--ink-gray-9);
+}
+.ibt-row-category {
+	margin-top: 0.25rem;
+	color: var(--ink-gray-6);
+	font-size: 0.75rem;
+}
+.ibt-row-text {
+	margin-top: 0.375rem;
+	color: var(--ink-gray-7);
+	line-height: 1.5;
+}
+.ibt-row-icon {
+	display: inline-grid;
+	place-items: center;
+	flex: none;
+	width: 2.5rem;
+	height: 2.5rem;
+	color: var(--accent);
+	background: var(--accent-wash);
+	border-radius: 999px;
+}
+.ibt-tool-icon {
+	flex: none;
+	border-radius: 22.5%;
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+/* ---- Home: the hero ----------------------------------------------------------------- */
+.ibt-hero {
+	position: relative;
+	padding: 3rem 0 2rem;
+	overflow: hidden;
+	border-bottom: 1px solid var(--outline-gray-1);
+	background:
+		radial-gradient(60rem 30rem at 85% 20%, var(--accent-wash), transparent 70%),
+		var(--surface-base);
+}
+.ibt-hero-grid {
+	display: grid;
+	gap: 2.5rem;
+	align-items: center;
+}
+.ibt-kicker {
+	margin: 0 0 1rem;
+	color: var(--accent);
+}
+.ibt-hero-title {
+	max-width: 15ch;
+	margin: 0;
+	font-size: 2.75rem;
+	color: var(--ink-gray-9);
+	text-wrap: balance;
+}
+.ibt-lead {
+	max-width: 36rem;
+	margin: 1.25rem 0 1.75rem;
+	font-size: 1.1875rem;
+	line-height: 1.6;
+	color: var(--ink-gray-7);
+}
+@media (min-width: 768px) {
+	.ibt-hero {
+		padding: 4.5rem 0 3rem;
+	}
+	.ibt-hero-title {
+		font-size: 3.75rem;
+	}
+}
+@media (min-width: 992px) {
+	.ibt-hero-grid {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+		gap: 3rem;
+	}
+}
+
+/* ---- Home: the turntable ----------------------------------------------------------------
+   Before site.js runs (or without it) the tools are a row of icons that wraps.
+   Once it runs (.is-ready) they stand on a ring that it turns. */
+.ibt-turntable {
+	position: relative;
+	--front-color: var(--accent);
+}
+.ibt-turntable-ring {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.ibt-turntable-link {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.625rem;
+	width: 8.5rem;
+	color: var(--ink-gray-9);
+	text-decoration: none;
+	-webkit-tap-highlight-color: transparent;
+}
+.ibt-turntable-link:hover {
+	color: var(--ink-gray-9);
+	text-decoration: none;
+}
+.ibt-turntable-link img {
+	width: 6.5rem;
+	height: 6.5rem;
+	border-radius: 22.5%;
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.1),
+		0 18px 30px -16px color-mix(in srgb, var(--tool-color) 70%, transparent);
+	user-select: none;
+	-webkit-user-drag: none;
+}
+.ibt-turntable-name {
+	font-family: var(--font-serif);
+	font-variation-settings: "opsz" 24;
+	font-size: 1.125rem;
+	font-weight: 600;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.ibt-turntable.is-ready .ibt-turntable-ring {
+	position: relative;
+	display: block;
+	touch-action: pan-y;
+	user-select: none;
+	cursor: grab;
+}
+.ibt-turntable.is-dragging .ibt-turntable-ring {
+	cursor: grabbing;
+}
+.ibt-turntable.is-ready .ibt-turntable-item {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	will-change: transform;
+	opacity: calc(0.28 + 0.72 * var(--depth, 1));
+}
+.ibt-turntable.is-ready .ibt-turntable-name {
+	opacity: calc(var(--depth, 1) * 1.6 - 0.6);
+}
+.ibt-turntable.is-ready .ibt-turntable-item.is-front .ibt-turntable-link img {
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.1),
+		0 26px 40px -18px color-mix(in srgb, var(--tool-color) 85%, transparent);
+}
+/* The turntable's platter: a soft ellipse the ring stands on. */
+.ibt-turntable.is-ready .ibt-turntable-ring::before {
+	content: "";
+	position: absolute;
+	left: 8%;
+	right: 8%;
+	top: 50%;
+	height: 34%;
+	transform: translateY(-15%);
+	border-radius: 50%;
+	background: radial-gradient(closest-side, var(--surface-gray-3), transparent);
+	opacity: 0.9;
+	pointer-events: none;
+}
+
+.ibt-turntable-caption {
+	min-height: 7.5rem;
+	margin-top: 0.75rem;
+	text-align: center;
+}
+.ibt-turntable-caption p {
+	margin: 0;
+}
+.ibt-turntable-category {
+	color: var(--ink-gray-6);
+}
+.ibt-turntable-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25rem 0.625rem;
+	margin-top: 0.375rem !important;
+}
+.ibt-turntable-title a {
+	font-family: var(--font-serif);
+	font-variation-settings: "opsz" 36;
+	font-size: 1.75rem;
+	font-weight: 500;
+	line-height: 1.15;
+	color: var(--ink-gray-9);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--front-color) 60%, transparent);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.18em;
+}
+.ibt-turntable-tagline {
+	max-width: 26rem;
+	margin: 0.375rem auto 0 !important;
+	color: var(--ink-gray-7);
+}
+.ibt-turntable-controls {
+	display: flex;
+	justify-content: center;
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+.ibt-turntable-controls[hidden] {
+	display: none;
+}
+.ibt-turntable .ibt-when-paused,
+.ibt-turntable.is-playing .ibt-when-playing {
+	display: inline-block;
+}
+.ibt-turntable .ibt-when-playing,
+.ibt-turntable.is-playing .ibt-when-paused {
+	display: none;
+}
+@media (max-width: 575.98px) {
+	.ibt-turntable-link {
+		width: 6.5rem;
+	}
+	.ibt-turntable-link img {
+		width: 5rem;
+		height: 5rem;
+	}
+	.ibt-turntable-name {
+		font-size: 1rem;
+	}
+}
+
+/* ---- Home: the verse ----------------------------------------------------------------- */
+.ibt-scripture {
+	padding-top: 3.5rem;
+}
+.ibt-scripture figure {
+	max-width: 46rem;
+	margin: 0 auto;
+	text-align: center;
+}
+.ibt-scripture figure::before {
+	content: "";
+	display: block;
+	width: 2.5rem;
+	margin: 0 auto 1.5rem;
+	border-top: 1px solid var(--accent);
+}
+.ibt-scripture blockquote,
+.ibt-scripture .t-scripture.is-large {
+	margin: 0;
+	line-height: 1.5;
+	font-style: italic;
+	color: var(--ink-gray-9);
+	text-wrap: balance;
+}
+.ibt-scripture figcaption {
+	margin-top: 1rem;
+	color: var(--ink-gray-6);
+}
+
+/* ---- Vision: the principles ----------------------------------------------------------- */
+.ibt-principles {
+	display: grid;
+	gap: 0 2.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: none;
+}
+@media (min-width: 768px) {
+	.ibt-principles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (min-width: 1200px) {
+	.ibt-home .ibt-principles {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+.ibt-principle {
+	padding: 1.25rem 0 1.75rem;
+	border-top: 1px solid var(--outline-gray-2);
+}
+.ibt-principle-number {
+	display: block;
+	margin-bottom: 0.75rem;
+	font-size: 2.75rem;
+	color: var(--accent);
+}
+.page_content .ibt-principle-title,
+.ibt-principle-title {
+	margin: 0 0 0.5rem;
+	font-size: 1.3125rem;
+	line-height: 1.25;
+}
+.ibt-principle p {
+	margin: 0;
+	line-height: 1.6;
+	color: var(--ink-gray-7);
+}
+.ibt-principle .ibt-principle-scripture {
+	margin-top: 0.75rem;
+	color: var(--ink-gray-6);
+}
+
+/* ---- Home: three columns -------------------------------------------------------------- */
+.ibt-columns {
+	display: grid;
+	gap: 0 2.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+@media (min-width: 768px) {
+	.ibt-columns {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+.ibt-columns > li {
+	padding: 1.25rem 0 1.5rem;
+	border-top: 1px solid var(--outline-gray-2);
+}
+.ibt-columns h3 {
+	margin: 0.75rem 0 0.5rem;
+	font-size: 1.3125rem;
+}
+.ibt-columns p {
+	margin: 0;
+	line-height: 1.6;
+	color: var(--ink-gray-7);
+}
+.ibt-column-icon {
+	width: 1.5rem;
+	height: 1.5rem;
+	color: var(--accent);
+}
+
+/* ---- Home: the invitation -------------------------------------------------------------- */
+.ibt-invite {
+	margin-top: 5rem;
+	padding: 3.5rem 0;
+	background: var(--surface-sidebar);
+	border-top: 1px solid var(--outline-gray-1);
+}
+.ibt-invite-inner {
+	display: grid;
+	gap: 1.5rem 3rem;
+	align-items: end;
+}
+.ibt-invite .t-label {
+	margin: 0 0 0.75rem;
+	color: var(--accent);
+}
+.ibt-invite p:not(.t-label) {
+	max-width: 38rem;
+	margin: 0.75rem 0 0;
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	color: var(--ink-gray-7);
+}
+@media (min-width: 992px) {
+	.ibt-invite-inner {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+}
+/* The invitation runs into the footer: no gap between them. */
+.page-content-wrapper:has(.ibt-invite) > main {
+	padding-bottom: 0;
+}
+
+/* ---- Tools: the catalog ----------------------------------------------------------------- */
+.ibt-catalog {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.ibt-catalog-entry {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 1.25rem 1.75rem;
+	padding: 2rem 0;
+	border-bottom: 1px solid var(--outline-gray-1);
+}
+.ibt-catalog-entry:first-child {
+	padding-top: 0.5rem;
+}
+.ibt-catalog-icon .ibt-tool-icon {
+	width: 5.5rem;
+	height: 5.5rem;
+}
+.ibt-catalog-category {
+	margin: 0 0 0.375rem;
+	color: var(--ink-gray-6);
+}
+.page_content .ibt-catalog-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 0.75rem;
+	margin: 0;
+	font-size: 1.875rem;
+}
+.ibt-catalog-title a {
+	color: var(--ink-gray-9);
+	text-decoration: none;
+}
+.ibt-catalog-title a:hover {
+	text-decoration: underline;
+	text-decoration-color: var(--tool-color);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.18em;
+}
+.ibt-catalog-tagline {
+	margin: 0.375rem 0 0;
+	font-family: var(--font-serif);
+	font-variation-settings: "opsz" 18;
+	font-style: italic;
+	font-size: 1.1875rem;
+	color: var(--ink-gray-7);
+}
+.ibt-catalog-summary {
+	max-width: 46rem;
+	margin: 0.625rem 0 0;
+	line-height: 1.6;
+	color: var(--ink-gray-7);
+}
+@media (max-width: 575.98px) {
+	.ibt-catalog-entry {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.ibt-catalog-icon .ibt-tool-icon {
+		width: 4rem;
+		height: 4rem;
+	}
+}
+
+/* Small links to a tool's documentation, demo, issues and code. */
+.ibt-quick-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 1rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+.ibt-quick-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	min-height: 2rem;
+	padding: 0.25rem 0.75rem;
+	border-radius: var(--radius-4, 8px);
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--ink-gray-8);
+	background: var(--surface-gray-2);
+	text-decoration: none;
+	white-space: nowrap;
+}
+a.ibt-quick-link:hover {
+	color: var(--ink-gray-9);
+	background: var(--surface-gray-3);
+	text-decoration: none;
+}
+.ibt-quick-link .ibt-icon {
+	width: 1rem;
+	height: 1rem;
+}
+.ibt-quick-link.is-primary {
+	color: var(--ink-base);
+	background: var(--surface-gray-10);
+}
+a.ibt-quick-link.is-primary:hover {
+	color: var(--ink-base);
+	background: var(--surface-gray-9);
+}
+.ibt-quick-link.is-pending {
+	color: var(--ink-gray-5);
+	background: transparent;
+	box-shadow: inset 0 0 0 1px var(--outline-gray-2);
+	cursor: default;
+}
+
+/* ---- A tool's page ------------------------------------------------------------------------ */
+.ibt-tool-masthead {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem 1.75rem;
+}
+.ibt-tool-masthead-icon {
+	flex: none;
+	width: 5rem;
+	height: 5rem;
+	border-radius: 22.5%;
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.1),
+		0 20px 32px -18px var(--tool-color, transparent);
+}
+@media (min-width: 768px) {
+	.ibt-tool-masthead-icon {
+		width: 6.5rem;
+		height: 6.5rem;
+	}
+}
+
+/* The four ways in: documentation, demo, support, code. */
+.ibt-resources {
+	display: grid;
+	gap: 0 2rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+@media (min-width: 768px) {
+	.ibt-resources {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (min-width: 1200px) {
+	.ibt-resources {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+.ibt-resource {
+	position: relative;
+	padding: 1.25rem 0 1.5rem;
+	border-top: 2px solid var(--ink-gray-8);
+}
+.ibt-resource.is-pending {
+	border-top-color: var(--outline-gray-2);
+}
+.ibt-resource-icon {
+	display: inline-grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	margin-bottom: 0.875rem;
+	color: var(--accent);
+	background: var(--accent-wash);
+	border-radius: 999px;
+}
+.is-pending .ibt-resource-icon {
+	color: var(--ink-gray-5);
+	background: var(--surface-gray-2);
+}
+.page_content .ibt-resource-title {
+	margin: 0;
+	font-family: inherit;
+	font-variation-settings: normal;
+	font-size: 1.125rem;
+	font-weight: 600;
+	letter-spacing: 0;
+}
+.ibt-resource-title a {
+	color: var(--ink-gray-9);
+	text-decoration: none;
+}
+/* The whole entry opens the link. */
+.ibt-resource-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+.ibt-resource-title a:hover {
+	text-decoration: underline;
+	text-decoration-color: var(--accent);
+	text-underline-offset: 0.2em;
+}
+.ibt-resource-text {
+	margin: 0.375rem 0 0;
+	color: var(--ink-gray-7);
+}
+.is-pending .ibt-resource-text {
+	color: var(--ink-gray-6);
+}
+.ibt-credentials {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 0.25rem 0.75rem;
+	margin: 0.875rem 0 0;
+	padding: 0.75rem 0.875rem;
+	font-size: 0.875rem;
+	background: var(--surface-gray-1);
+	border-radius: var(--radius-4, 8px);
+	user-select: all;
+}
+.ibt-credentials dt {
+	font-weight: 500;
+	color: var(--ink-gray-6);
+}
+.ibt-credentials dd {
+	margin: 0;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.ibt-credentials code {
+	padding: 0;
+	font-size: 0.875rem;
+	color: var(--ink-gray-9);
+	background: none;
+}
+.ibt-resource-note {
+	margin: 0.625rem 0 0;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: var(--ink-gray-6);
+}
+
+.ibt-tool-about {
+	display: grid;
+	gap: 1.5rem 3.5rem;
+}
+@media (min-width: 992px) {
+	.ibt-tool-about {
+		grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+		align-items: start;
+	}
+}
+.ibt-tool-about-main {
+	max-width: 44rem;
+}
+.ibt-tool-audience {
+	padding: 1.25rem 1.5rem;
+	background: var(--surface-sidebar);
+	border-left: 2px solid var(--accent);
+	border-radius: 0 var(--radius-5, 10px) var(--radius-5, 10px) 0;
+}
+.ibt-tool-audience .t-label {
+	margin: 0 0 0.5rem;
+	color: var(--ink-gray-6);
+}
+.ibt-tool-audience p:last-child {
+	margin: 0;
+	font-family: var(--font-serif);
+	font-variation-settings: "opsz" 18;
+	font-size: 1.1875rem;
+	line-height: 1.45;
+	color: var(--ink-gray-9);
+}
+
+.ibt-features {
+	display: grid;
+	gap: 0 2.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+@media (min-width: 768px) {
+	.ibt-features {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (min-width: 1200px) {
+	.ibt-features {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+.ibt-features > li {
+	padding: 1.125rem 0 1.375rem;
+	border-top: 1px solid var(--outline-gray-2);
+}
+.ibt-features > li::before {
+	content: "";
+	display: block;
+	width: 1.5rem;
+	height: 3px;
+	margin-bottom: 0.875rem;
+	background: var(--accent);
+	border-radius: 2px;
+}
+.page_content .ibt-features h3 {
+	margin: 0 0 0.375rem;
+	font-size: 1.25rem;
+}
+.ibt-features p {
+	margin: 0;
+	line-height: 1.6;
+	color: var(--ink-gray-7);
+}
+
+/* The rest of the suite, as a shelf of icons. */
+.ibt-shelf {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.ibt-shelf a {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 1rem 0.5rem;
+	border-radius: var(--radius-6, 12px);
+	color: var(--ink-gray-9);
+	text-align: center;
+	text-decoration: none;
+	transition: background-color 0.15s;
+}
+.ibt-shelf a:hover {
+	background: var(--surface-gray-1);
+	text-decoration: none;
+}
+.ibt-shelf .ibt-tool-icon {
+	margin-bottom: 0.5rem;
+	transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ibt-shelf a:hover .ibt-tool-icon {
+	transform: translateY(-3px);
+}
+.ibt-shelf-name {
+	font-family: var(--font-serif);
+	font-variation-settings: "opsz" 24;
+	font-size: 1.125rem;
+	font-weight: 600;
+	line-height: 1.2;
+}
+.ibt-shelf-category {
+	font-size: 0.8125rem;
+	color: var(--ink-gray-6);
+}
+
+/* ---- About ------------------------------------------------------------------------------------ */
+.ibt-mission {
+	max-width: 48rem;
+	margin: 0 0 2.5rem;
+}
+.ibt-mission .t-label {
+	margin: 0 0 0.75rem;
+	color: var(--accent);
+}
+.ibt-mission-text {
+	margin: 0;
+	font-family: var(--font-serif);
+	font-variation-settings: "opsz" 36;
+	font-size: 1.625rem;
+	font-weight: 400;
+	line-height: 1.35;
+	color: var(--ink-gray-9);
+	text-wrap: pretty;
+}
+@media (min-width: 768px) {
+	.ibt-mission-text {
+		font-size: 2rem;
+	}
+}
+.ibt-closing p {
+	max-width: 40rem;
+	color: var(--ink-gray-7);
+}
+.ibt-closing .ibt-actions {
+	margin-top: 1.25rem;
+}
+
+/* ---- Get Involved ---------------------------------------------------------------------------- */
+.ibt-ways {
+	display: grid;
+	gap: 0 2.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+@media (min-width: 768px) {
+	.ibt-ways {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (min-width: 1200px) {
+	.ibt-ways {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+.ibt-way {
+	display: flex;
+	flex-direction: column;
+	padding: 1.25rem 0 1.75rem;
+	border-top: 1px solid var(--outline-gray-2);
+}
+.ibt-way-icon {
+	display: inline-grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	margin-bottom: 1rem;
+	color: var(--accent);
+	background: var(--accent-wash);
+	border-radius: 999px;
+}
+.page_content .ibt-way h2 {
+	margin: 0 0 0.5rem;
+	font-size: 1.375rem;
+}
+.ibt-way p {
+	margin: 0;
+	line-height: 1.6;
+	color: var(--ink-gray-7);
+}
+.ibt-way .ibt-way-action {
+	margin-top: auto;
+	padding-top: 1rem;
+}
+.ibt-way-action a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	font-weight: 600;
+	color: var(--ink-gray-9);
+	text-decoration: none;
+}
+.ibt-way-action a:hover {
+	color: var(--accent);
+	text-decoration: none;
+}
+.ibt-way-action .ibt-icon {
+	transition: transform 0.15s;
+}
+.ibt-way-action a:hover .ibt-icon {
+	transform: translateX(3px);
+}
+
+/* ---- Support ------------------------------------------------------------------------------- */
+.ibt-support-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--outline-gray-1);
+}
+.ibt-support-entry {
+	display: grid;
+	gap: 0.875rem 2rem;
+	align-items: center;
+	padding: 1.125rem 0;
+	border-bottom: 1px solid var(--outline-gray-1);
+}
+@media (min-width: 992px) {
+	.ibt-support-entry {
+		grid-template-columns: 17rem minmax(0, 1fr);
+	}
+}
+.ibt-support-tool {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	color: var(--ink-gray-9);
+	text-decoration: none;
+}
+.ibt-support-tool:hover {
+	text-decoration: none;
+}
+.ibt-support-tool:hover .ibt-row-title {
+	text-decoration: underline;
+	text-decoration-color: var(--tool-color);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}
+.ibt-support-tool > span {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.25rem;
+}
+.ibt-support-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.ibt-support-columns {
+	display: grid;
+	gap: 0 3.5rem;
+}
+@media (min-width: 992px) {
+	.ibt-support-columns {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+.ibt-support-columns > .ibt-section > p {
+	color: var(--ink-gray-7);
+}
+.ibt-steps {
+	margin: 0 0 1.5rem;
+	padding-left: 1.25rem;
+	line-height: 1.7;
+	color: var(--ink-gray-8);
+}
+.ibt-steps li::marker {
+	font-family: var(--font-serif);
+	font-weight: 600;
+	color: var(--accent);
+}
+.ibt-contact-index {
+	margin-top: 1rem;
+}
+
+/* ---- Frappe's contact page, in the same look ------------------------------------------------- */
+.contact-content .form-control,
+.page_content .form-control {
+	color: var(--ink-gray-8);
+	background-color: var(--surface-gray-2);
+	border: 1px solid transparent;
+	border-radius: var(--radius-4, 8px);
+}
+.contact-content .form-control:focus,
+.page_content .form-control:focus {
+	color: var(--ink-gray-9);
+	background-color: var(--surface-elevation-1);
+	border-color: var(--outline-gray-4);
+	box-shadow: 0 0 0 2px var(--outline-gray-2);
+}
+
+.ibt-empty {
+	padding: 3rem 1rem;
+	text-align: center;
+	border-top: 1px solid var(--outline-gray-1);
+}
+
+/* ---- Motion ----------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.ibt-shelf .ibt-tool-icon,
+	.ibt-way-action .ibt-icon,
+	.ibt-row {
+		transition: none;
+	}
+}

@@ -1,0 +1,13 @@
+{#- Shadows Frappe's template of the same path (apps are searched in reverse install order) to put
+    the light/dark switch left of the login link, as Churchit does. The rest is Frappe's own. -#}
+{% if not only_static %}
+<li class="nav-item">
+	<button type="button" class="nav-link theme-switch" title="{{ _('Switch light or dark mode') }}">
+		<svg class="icon icon-sm theme-switch-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+		<svg class="icon icon-sm theme-switch-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+		<span class="theme-switch-moon theme-switch-text">{{ _("Dark mode") }}</span>
+		<span class="theme-switch-sun theme-switch-text">{{ _("Light mode") }}</span>
+	</button>
+</li>
+{% endif %}
+{% include "frappe/templates/includes/navbar/navbar_login.html" %}

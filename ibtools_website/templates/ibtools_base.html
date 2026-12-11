@@ -1,0 +1,8 @@
+{#- Frappe's base page, with the site's name after each page's title in the browser tab:
+    "Churchit · IBTools". hooks.py base_template points here. -#}
+{% extends "templates/base.html" %}
+
+{% block title -%}
+{%- set page_title = title | striptags -%}
+{{ page_title }}{% if ibt_site_name and ibt_site_name not in page_title %} · {{ ibt_site_name | e }}{% endif %}
+{%- endblock %}

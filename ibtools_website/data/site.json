@@ -1,0 +1,95 @@
+{
+	"settings": {
+		"hero_label": "Open-source software for ministry",
+		"hero_title": "Tools for the work of the ministry, freely given.",
+		"hero_text": "IBTools builds free, open-source software for churches, evangelism, camps, missionaries, mission agencies, Christian schools and Bible study, so that ministries spend less on software and more of their time on people.",
+		"scripture_text": "For the perfecting of the saints, for the work of the ministry, for the edifying of the body of Christ.",
+		"scripture_reference": "Ephesians 4:12",
+		"vision_title": "Our vision",
+		"vision_intro": "Every ministry, however small, should have good tools for its work, and no ministry should have to pay for them twice: once in money and again in its people's time.",
+		"principles": [
+			{
+				"title": "Freely given",
+				"description": "Every tool is released under MIT-0, the most permissive open-source license there is. Use it, change it, host it and share it, with no fees and no attribution required.",
+				"scripture": "Matthew 10:8"
+			},
+			{
+				"title": "Your ministry's records stay yours",
+				"description": "Run the tools on your own server or with any Frappe host. Nothing is locked inside someone else's service, and your records can always be exported.",
+				"scripture": ""
+			},
+			{
+				"title": "One family of tools",
+				"description": "The tools are being built on a shared core, so that a person, a church or a missionary is the same record in every tool a ministry installs.",
+				"scripture": ""
+			},
+			{
+				"title": "Built alongside ministries",
+				"description": "Pastors, camp directors, missionaries, school administrators and volunteers shape what gets built. Anyone can suggest a feature, report a problem or contribute code.",
+				"scripture": ""
+			}
+		],
+		"mission_statement": "To equip local churches and the ministries that serve alongside them with free, dependable software, so that more of their time and money goes to the work of the gospel.",
+		"about_content": "<p>IBTools is a family of open-source software projects for Christian ministry: a tool for each kind of ministry, from the local church to the mission field, built to work together.</p><p>Every tool is built on the <a href=\"https://frappe.io/framework\">Frappe Framework</a>, the mature open-source platform that also powers ERPNext. That gives each tool a solid foundation without licensing fees: a desk for staff, a website and portal for members, roles and permissions, reports, email and a REST API.</p><p>The work is done by volunteers who love the local church. If you write code, test software, translate, or simply know what your ministry needs, there is a place for you.</p>",
+		"github_url": "https://github.com/IBToolsDev"
+	},
+	"top_bar_items": [
+		{
+			"label": "Home",
+			"url": "/"
+		},
+		{
+			"label": "About",
+			"url": "/about"
+		},
+		{
+			"label": "Tools",
+			"url": "/tools"
+		},
+		{
+			"label": "Get Involved",
+			"url": "/get-involved"
+		},
+		{
+			"label": "Support",
+			"url": "/support"
+		}
+	],
+	"footer_items": [
+		{
+			"label": "Tools",
+			"url": "/tools"
+		},
+		{
+			"label": "About IBTools",
+			"url": "/about"
+		},
+		{
+			"label": "Get Involved",
+			"url": "/get-involved"
+		},
+		{
+			"label": "Support",
+			"url": "/support"
+		},
+		{
+			"label": "Contact",
+			"url": "/contact"
+		},
+		{
+			"label": "GitHub",
+			"url": "https://github.com/IBToolsDev",
+			"open_in_new_tab": 1
+		}
+	],
+	"website_settings": {
+		"app_name": "IBTools",
+		"copyright": "IBTools. Freely given under MIT-0.",
+		"footer_powered": "Built on the Frappe Framework"
+	},
+	"contact_us_settings": {
+		"heading": "Contact IBTools",
+		"introduction": "<p>Questions about IBTools or one of its tools, an idea for a feature, or a ministry that needs a tool we have not built yet: write to us here and a volunteer will answer. For a problem with a specific tool, its issue tracker on the Support page is the quickest way to get help.</p>",
+		"query_options": "General question\nChurchit\nEvangelizeit\nCampit\nMissionsit\nAgencyit\nSchoolit\nBibleit\nI would like to help"
+	}
+}

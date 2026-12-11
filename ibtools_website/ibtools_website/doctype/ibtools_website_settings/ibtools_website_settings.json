@@ -1,0 +1,183 @@
+{
+ "actions": [],
+ "creation": "2026-12-11 14:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_home",
+  "hero_label",
+  "hero_title",
+  "hero_text",
+  "column_break_home",
+  "scripture_text",
+  "scripture_reference",
+  "section_vision",
+  "vision_title",
+  "vision_intro",
+  "principles",
+  "section_about",
+  "mission_statement",
+  "about_content",
+  "statement_of_faith",
+  "section_contact",
+  "github_url",
+  "chat_url",
+  "chat_label",
+  "column_break_contact",
+  "contact_email",
+  "donate_url"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_home",
+   "fieldtype": "Section Break",
+   "label": "Home Page"
+  },
+  {
+   "description": "The small capitals above the home page title.",
+   "fieldname": "hero_label",
+   "fieldtype": "Data",
+   "label": "Kicker"
+  },
+  {
+   "fieldname": "hero_title",
+   "fieldtype": "Data",
+   "label": "Title"
+  },
+  {
+   "fieldname": "hero_text",
+   "fieldtype": "Small Text",
+   "label": "Introduction"
+  },
+  {
+   "fieldname": "column_break_home",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "The verse set under the introduction.",
+   "fieldname": "scripture_text",
+   "fieldtype": "Small Text",
+   "label": "Scripture"
+  },
+  {
+   "fieldname": "scripture_reference",
+   "fieldtype": "Data",
+   "label": "Scripture Reference"
+  },
+  {
+   "fieldname": "section_vision",
+   "fieldtype": "Section Break",
+   "label": "Vision"
+  },
+  {
+   "fieldname": "vision_title",
+   "fieldtype": "Data",
+   "label": "Vision Heading"
+  },
+  {
+   "fieldname": "vision_intro",
+   "fieldtype": "Small Text",
+   "label": "Vision Introduction"
+  },
+  {
+   "fieldname": "principles",
+   "fieldtype": "Table",
+   "label": "Principles",
+   "options": "IBTools Principle"
+  },
+  {
+   "fieldname": "section_about",
+   "fieldtype": "Section Break",
+   "label": "About Us"
+  },
+  {
+   "fieldname": "mission_statement",
+   "fieldtype": "Small Text",
+   "label": "Mission Statement"
+  },
+  {
+   "fieldname": "about_content",
+   "fieldtype": "Text Editor",
+   "label": "About Us"
+  },
+  {
+   "description": "Shown on the About page when filled in.",
+   "fieldname": "statement_of_faith",
+   "fieldtype": "Text Editor",
+   "label": "Statement of Faith"
+  },
+  {
+   "fieldname": "section_contact",
+   "fieldtype": "Section Break",
+   "label": "Contact and Community"
+  },
+  {
+   "fieldname": "github_url",
+   "fieldtype": "Data",
+   "label": "GitHub Organization",
+   "options": "URL"
+  },
+  {
+   "fieldname": "chat_url",
+   "fieldtype": "Data",
+   "label": "Community Chat",
+   "options": "URL"
+  },
+  {
+   "depends_on": "chat_url",
+   "fieldname": "chat_label",
+   "fieldtype": "Data",
+   "label": "Chat Name"
+  },
+  {
+   "fieldname": "column_break_contact",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Shown on the Support page. The contact form works without it.",
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact Email",
+   "options": "Email"
+  },
+  {
+   "description": "Shown on the Get Involved page when filled in.",
+   "fieldname": "donate_url",
+   "fieldtype": "Data",
+   "label": "Giving Link",
+   "options": "URL"
+  }
+ ],
+ "icon": "settings",
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-11 14:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "IBTools Website",
+ "name": "IBTools Website Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Website Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

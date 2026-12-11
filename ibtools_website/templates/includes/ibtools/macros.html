@@ -1,0 +1,92 @@
+{#- The pieces the IBTools pages share. Import with
+    {% from "ibtools_website/templates/includes/ibtools/macros.html" import ... %}
+    Frappe renders website templates without autoescape, so every value from a record is escaped
+    here with |e; Text Editor fields are HTML that Frappe cleaned when they were saved. -#}
+
+{% macro icon(name, cls="") -%}
+<svg class="icon ibt-icon {{ cls }}" aria-hidden="true"><use href="#icon-{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro status_badge(tool) -%}
+{%- if tool.status -%}
+<span class="ibt-status ibt-status-{{ tool.status_class }}">{{ tool.status_label | e }}</span>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro tool_icon(tool, size=48, cls="") -%}
+<img class="ibt-tool-icon {{ cls }}" src="{{ tool.icon_url | e }}" alt="" width="{{ size }}" height="{{ size }}" loading="lazy" decoding="async">
+{%- endmacro %}
+
+{#- The suite as an index: one row per tool, divided by hairlines, the whole row a link. -#}
+{% macro tool_index(tools, show_summary=True) -%}
+<ul class="ibt-index">
+	{%- for tool in tools %}
+	<li>
+		<a class="ibt-row" href="{{ tool.url | e }}" style="--tool-color: {{ (tool.brand_color or 'var(--accent)') | e }}">
+			{{ tool_icon(tool, 56) }}
+			<span class="ibt-row-main">
+				<span class="ibt-row-head">
+					<span class="ibt-row-title">{{ tool.app_name | e }}</span>
+					{{ status_badge(tool) }}
+				</span>
+				{%- if tool.category %}
+				<span class="t-label ibt-row-category">{{ tool.category | e }}</span>
+				{%- endif %}
+				{%- if show_summary and (tool.summary or tool.tagline) %}
+				<span class="ibt-row-text">{{ (tool.summary or tool.tagline) | e }}</span>
+				{%- endif %}
+			</span>
+		</a>
+	</li>
+	{%- endfor %}
+</ul>
+{%- endmacro %}
+
+{#- The turntable: every tool's icon and name on a slowly turning ring, the one in front named
+    underneath. Without JavaScript (or before it runs) it is a plain row of icons that wraps;
+    public/js/site.js turns it into the ring and shows the caption and the controls. -#}
+{% macro turntable(tools) -%}
+{%- if tools -%}
+<section class="ibt-turntable" data-turntable aria-roledescription="{{ _('carousel') }}" aria-label="{{ _('The IBTools suite') }}">
+	<ul class="ibt-turntable-ring">
+		{%- for tool in tools %}
+		<li class="ibt-turntable-item" style="--tool-color: {{ (tool.brand_color or 'var(--accent)') | e }}"
+			data-name="{{ tool.app_name | e }}"
+			data-category="{{ (tool.category or '') | e }}"
+			data-tagline="{{ (tool.tagline or '') | e }}"
+			data-status="{{ tool.status_label | e }}"
+			data-status-class="{{ tool.status_class }}"
+			data-url="{{ tool.url | e }}">
+			<a class="ibt-turntable-link" href="{{ tool.url | e }}">
+				<img src="{{ tool.icon_url | e }}" alt="" width="120" height="120" draggable="false" decoding="async">
+				<span class="ibt-turntable-name">{{ tool.app_name | e }}</span>
+			</a>
+		</li>
+		{%- endfor %}
+	</ul>
+	<div class="ibt-turntable-caption" hidden>
+		<p class="t-label ibt-turntable-category"></p>
+		<p class="ibt-turntable-title"><a href="#"></a><span class="ibt-status"></span></p>
+		<p class="ibt-turntable-tagline"></p>
+	</div>
+	<div class="ibt-turntable-controls" hidden>
+		<button type="button" class="ibt-round-btn" data-turntable-prev aria-label="{{ _('Previous tool') }}" title="{{ _('Previous tool') }}">{{ icon("chevron-left") }}</button>
+		<button type="button" class="ibt-round-btn" data-turntable-toggle
+			data-label-pause="{{ _('Pause the turntable') }}" data-label-play="{{ _('Turn the turntable') }}"
+			aria-label="{{ _('Pause the turntable') }}" title="{{ _('Pause the turntable') }}">
+			{{ icon("pause", "ibt-when-playing") }}{{ icon("play", "ibt-when-paused") }}
+		</button>
+		<button type="button" class="ibt-round-btn" data-turntable-next aria-label="{{ _('Next tool') }}" title="{{ _('Next tool') }}">{{ icon("chevron-right") }}</button>
+	</div>
+</section>
+{%- endif -%}
+{%- endmacro %}
+
+{#- A section's head: a spaced-capitals label, the serif heading, an optional introduction. -#}
+{% macro section_head(label, heading, intro=None, id=None) -%}
+<header class="ibt-section-head">
+	{%- if label %}<p class="t-label">{{ label }}</p>{% endif %}
+	<h2{% if id %} id="{{ id }}"{% endif %}>{{ heading }}</h2>
+	{%- if intro %}<p class="ibt-section-intro">{{ intro }}</p>{% endif %}
+</header>
+{%- endmacro %}

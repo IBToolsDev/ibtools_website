@@ -1,0 +1,196 @@
+{% extends "templates/web.html" %}
+{% from "ibtools_website/templates/includes/ibtools/macros.html" import icon, status_badge, tool_icon %}
+
+{#- One tool's page at /tools/<slug>: what it is, the way into its documentation, demo, support and
+    code, what it does, and the rest of the suite. The page takes the tool's color as its accent. -#}
+
+{% block style %}
+{{ super() }}
+{%- if tool.brand_color %}
+<style>body.ibt-tool-page { --tool-color: {{ tool.brand_color | e }}; }</style>
+{%- endif %}
+{% endblock %}
+
+{% block header %}
+<div class="ibt-tool-masthead">
+	<img class="ibt-tool-masthead-icon" src="{{ tool.icon_url | e }}" alt="" width="104" height="104">
+	<div class="ibt-tool-masthead-text">
+		<p class="t-label">
+			{%- if tool.category %}<span>{{ tool.category | e }}</span>{% endif -%}
+			{{ status_badge(tool) }}
+		</p>
+		<h1>{{ tool.app_name | e }}</h1>
+		{%- if tool.tagline %}
+		<p class="t-dateline">{{ tool.tagline | e }}</p>
+		{%- endif %}
+	</div>
+</div>
+{% endblock %}
+
+{% block header_actions %}
+{%- if tool.demo_url or tool.get_started_url or tool.website_url %}
+<div class="ibt-actions">
+	{%- if tool.demo_url %}
+	<a class="btn btn-primary btn-lg" href="{{ tool.demo_url | e }}" rel="noopener">{{ _("Try the demo") }}</a>
+	{%- endif %}
+	{%- if tool.get_started_url %}
+	<a class="btn btn-default btn-lg" href="{{ tool.get_started_url | e }}" rel="noopener">{{ _("Get started") }}</a>
+	{%- endif %}
+	{%- if tool.website_url %}
+	<a class="btn btn-default btn-lg" href="{{ tool.website_url | e }}" rel="noopener">{{ _("{0} website").format(tool.app_name | e) }}</a>
+	{%- endif %}
+</div>
+{%- endif %}
+{% endblock %}
+
+{% block page_content %}
+<div class="ibt-tool">
+
+	{%- if tool.status in ("Planned", "In Development") %}
+	<p class="ibt-note">
+		{%- if tool.status == "Planned" -%}
+		{{ _("{0} is planned: work on it has not started yet. If your ministry needs it, tell us, and watch its repository to follow along.").format(tool.app_name | e) }}
+		{%- else -%}
+		{{ _("{0} is being built now. Expect it to change as it grows, and tell us what your ministry needs from it.").format(tool.app_name | e) }}
+		{%- endif -%}
+	</p>
+	{%- endif %}
+
+	<section aria-labelledby="resources-heading">
+		<h2 id="resources-heading" class="sr-only">{{ _("Documentation, demo, support and source code") }}</h2>
+		<ul class="ibt-resources">
+			{%- for resource in resources %}
+			{%- set url = resource.url or resource.fallback_url %}
+			<li class="ibt-resource{% if not resource.url %} is-pending{% endif %}">
+				<span class="ibt-resource-icon">{{ icon(resource.icon) }}</span>
+				<h3 class="ibt-resource-title">
+					{%- if url -%}
+					<a href="{{ url | e }}" rel="noopener">{{ resource.label }}</a>
+					{%- else -%}
+					{{ resource.label }}
+					{%- endif -%}
+				</h3>
+				<p class="ibt-resource-text">{{ resource.text if resource.url else resource.pending }}</p>
+				{%- if resource.key == "demo" and resource.url and (tool.demo_username or tool.demo_password) %}
+				<dl class="ibt-credentials">
+					{%- if tool.demo_username %}
+					<dt>{{ _("Username") }}</dt><dd><code>{{ tool.demo_username | e }}</code></dd>
+					{%- endif %}
+					{%- if tool.demo_password %}
+					<dt>{{ _("Password") }}</dt><dd><code>{{ tool.demo_password | e }}</code></dd>
+					{%- endif %}
+				</dl>
+				{%- endif %}
+				{%- if resource.key == "demo" and resource.url and tool.demo_note %}
+				<p class="ibt-resource-note">{{ tool.demo_note | e }}</p>
+				{%- endif %}
+			</li>
+			{%- endfor %}
+		</ul>
+	</section>
+
+	{%- if tool.description or tool.audience %}
+	<section class="ibt-section ibt-tool-about" aria-labelledby="about-heading">
+		<div class="ibt-tool-about-main">
+			<h2 id="about-heading">{{ _("About {0}").format(tool.app_name | e) }}</h2>
+			{%- if tool.description %}
+			<div class="ibt-prose">{{ tool.description }}</div>
+			{%- elif tool.summary %}
+			<p>{{ tool.summary | e }}</p>
+			{%- endif %}
+		</div>
+		{%- if tool.audience %}
+		<aside class="ibt-tool-audience">
+			<p class="t-label">{{ _("Who it's for") }}</p>
+			<p>{{ tool.audience | e }}</p>
+		</aside>
+		{%- endif %}
+	</section>
+	{%- endif %}
+
+	{%- if tool.features %}
+	<section class="ibt-section" aria-labelledby="features-heading">
+		<h2 id="features-heading">{{ _("What it will do") if tool.is_planned else _("What it does") }}</h2>
+		<ul class="ibt-features">
+			{%- for feature in tool.features %}
+			<li>
+				<h3>{{ feature.title | e }}</h3>
+				{%- if feature.description %}
+				<p>{{ feature.description | e }}</p>
+				{%- endif %}
+			</li>
+			{%- endfor %}
+		</ul>
+	</section>
+	{%- endif %}
+
+	<section class="ibt-section" aria-labelledby="support-heading">
+		<h2 id="support-heading">{{ _("Support and contact") }}</h2>
+		<ul class="ibt-index ibt-contact-index">
+			{%- if tool.support_url %}
+			<li>
+				<a class="ibt-row" href="{{ tool.support_url | e }}" rel="noopener">
+					<span class="ibt-row-icon">{{ icon("bug") }}</span>
+					<span class="ibt-row-main">
+						<span class="ibt-row-title">{{ _("Issue tracker") }}</span>
+						<span class="ibt-row-text">{{ _("Report a problem or suggest a feature. Search first: someone may have asked already.") }}</span>
+					</span>
+				</a>
+			</li>
+			{%- endif %}
+			{%- if tool.chat_url %}
+			<li>
+				<a class="ibt-row" href="{{ tool.chat_url | e }}" rel="noopener">
+					<span class="ibt-row-icon">{{ icon("message-circle") }}</span>
+					<span class="ibt-row-main">
+						<span class="ibt-row-title">{{ _("Chat on {0}").format((tool.chat_label or _("the community chat")) | e) }}</span>
+						<span class="ibt-row-text">{{ _("Ask the people who build and use {0}.").format(tool.app_name | e) }}</span>
+					</span>
+				</a>
+			</li>
+			{%- endif %}
+			{%- if tool.contact_email %}
+			<li>
+				<a class="ibt-row" href="mailto:{{ tool.contact_email | e }}">
+					<span class="ibt-row-icon">{{ icon("mail") }}</span>
+					<span class="ibt-row-main">
+						<span class="ibt-row-title">{{ tool.contact_email | e }}</span>
+						<span class="ibt-row-text">{{ _("Write to the {0} team.").format(tool.app_name | e) }}</span>
+					</span>
+				</a>
+			</li>
+			{%- endif %}
+			<li>
+				<a class="ibt-row" href="/contact">
+					<span class="ibt-row-icon">{{ icon("hand-heart") }}</span>
+					<span class="ibt-row-main">
+						<span class="ibt-row-title">{{ _("Contact IBTools") }}</span>
+						<span class="ibt-row-text">{{ _("Anything else, or not sure where to ask: a volunteer reads every message.") }}</span>
+					</span>
+				</a>
+			</li>
+		</ul>
+		{%- if tool.support_note %}
+		<p class="ibt-resource-note">{{ tool.support_note | e }}</p>
+		{%- endif %}
+	</section>
+
+	{%- if other_tools %}
+	<section class="ibt-section" aria-labelledby="more-heading">
+		<h2 id="more-heading">{{ _("More from IBTools") }}</h2>
+		<ul class="ibt-shelf">
+			{%- for other in other_tools %}
+			<li>
+				<a href="{{ other.url | e }}">
+					{{ tool_icon(other, 64) }}
+					<span class="ibt-shelf-name">{{ other.app_name | e }}</span>
+					<span class="ibt-shelf-category">{{ (other.category or "") | e }}</span>
+				</a>
+			</li>
+			{%- endfor %}
+		</ul>
+	</section>
+	{%- endif %}
+
+</div>
+{% endblock %}

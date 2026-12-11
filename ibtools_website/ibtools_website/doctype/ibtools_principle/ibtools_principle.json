@@ -1,0 +1,48 @@
+{
+ "actions": [],
+ "creation": "2026-12-11 14:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "description",
+  "scripture"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "columns": 5,
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Description"
+  },
+  {
+   "columns": 2,
+   "description": "An optional verse reference.",
+   "fieldname": "scripture",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Scripture"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-11 14:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "IBTools Website",
+ "name": "IBTools Principle",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

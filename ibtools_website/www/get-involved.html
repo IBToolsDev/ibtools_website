@@ -1,0 +1,77 @@
+{% extends "templates/web.html" %}
+{% from "ibtools_website/templates/includes/ibtools/macros.html" import icon, tool_icon %}
+
+{% block header %}
+<p class="t-label">{{ _("Get involved") }}</p>
+<h1>{{ _("Lend a hand") }}</h1>
+<p class="t-dateline">{{ _("IBTools is built by volunteers. Here is how you can help.") }}</p>
+{% endblock %}
+
+{% block page_content %}
+{%- set github = settings.github_url or "https://github.com/IBToolsDev" %}
+<ul class="ibt-ways">
+	<li class="ibt-way">
+		<span class="ibt-way-icon">{{ icon("heart") }}</span>
+		<h2>{{ _("Pray") }}</h2>
+		<p>{{ _("Pray for the volunteers who build these tools and for the ministries that will use them.") }}</p>
+	</li>
+	<li class="ibt-way">
+		<span class="ibt-way-icon">{{ icon("code") }}</span>
+		<h2>{{ _("Write code") }}</h2>
+		<p>{{ _("Each tool is a Frappe app, written in Python and JavaScript. Pick up an open issue, fix something that bothers you, or help start a planned tool.") }}</p>
+		<p class="ibt-way-action"><a href="{{ github | e }}" rel="noopener">{{ _("IBTools on GitHub") }}{{ icon("arrow-right") }}</a></p>
+	</li>
+	<li class="ibt-way">
+		<span class="ibt-way-icon">{{ icon("bug") }}</span>
+		<h2>{{ _("Test and report") }}</h2>
+		<p>{{ _("Try a demo or use a tool in your ministry, then tell us what broke, what confused you and what was missing. A clear report is a real gift.") }}</p>
+		<p class="ibt-way-action"><a href="/tools">{{ _("Find a demo") }}{{ icon("arrow-right") }}</a></p>
+	</li>
+	<li class="ibt-way">
+		<span class="ibt-way-icon">{{ icon("languages") }}</span>
+		<h2>{{ _("Translate") }}</h2>
+		<p>{{ _("Help churches and missionaries use the tools in their own language, on the field and at home.") }}</p>
+		<p class="ibt-way-action"><a href="/contact">{{ _("Offer to translate") }}{{ icon("arrow-right") }}</a></p>
+	</li>
+	<li class="ibt-way">
+		<span class="ibt-way-icon">{{ icon("book-open") }}</span>
+		<h2>{{ _("Write documentation") }}</h2>
+		<p>{{ _("Write the guide that gets a church secretary, a camp director or a missionary started on a busy week.") }}</p>
+		<p class="ibt-way-action"><a href="/contact">{{ _("Help with the manuals") }}{{ icon("arrow-right") }}</a></p>
+	</li>
+	<li class="ibt-way">
+		<span class="ibt-way-icon">{{ icon("message-circle") }}</span>
+		<h2>{{ _("Tell us what your ministry needs") }}</h2>
+		<p>{{ _("You know your work better than we do. Describe how your ministry runs today and where software could give you time back.") }}</p>
+		<p class="ibt-way-action"><a href="/contact">{{ _("Write to us") }}{{ icon("arrow-right") }}</a></p>
+	</li>
+	{%- if settings.donate_url %}
+	<li class="ibt-way">
+		<span class="ibt-way-icon">{{ icon("hand-heart") }}</span>
+		<h2>{{ _("Give") }}</h2>
+		<p>{{ _("Gifts cover hosting for the demos and the costs of the work. The tools stay free for every ministry.") }}</p>
+		<p class="ibt-way-action"><a href="{{ settings.donate_url | e }}" rel="noopener">{{ _("Give to IBTools") }}{{ icon("arrow-right") }}</a></p>
+	</li>
+	{%- endif %}
+</ul>
+
+{%- if tools %}
+<section class="ibt-section" aria-labelledby="code-heading">
+	<h2 id="code-heading">{{ _("Where the code lives") }}</h2>
+	<p class="ibt-section-intro">{{ _("Every repository is public and every tool is free under MIT-0.") }}</p>
+	<ul class="ibt-index">
+		{%- for tool in tools %}
+		<li>
+			<a class="ibt-row" href="{{ tool.source_url | e }}" rel="noopener">
+				{{ tool_icon(tool, 40) }}
+				<span class="ibt-row-main">
+					<span class="ibt-row-title">{{ tool.app_name | e }}</span>
+					<span class="ibt-row-text ibt-mono">{{ tool.source_url.replace("https://", "") | e }}</span>
+				</span>
+			</a>
+		</li>
+		{%- endfor %}
+	</ul>
+</section>
+{%- endif %}
+{% endblock %}

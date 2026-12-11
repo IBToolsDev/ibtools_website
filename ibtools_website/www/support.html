@@ -1,0 +1,109 @@
+{% extends "templates/web.html" %}
+{% from "ibtools_website/templates/includes/ibtools/macros.html" import icon, status_badge, tool_icon %}
+
+{% block header %}
+<p class="t-label">{{ _("Support") }}</p>
+<h1>{{ _("Help with a tool") }}</h1>
+<p class="t-dateline">{{ _("Each tool has its own manual and issue tracker. For anything else, write to us.") }}</p>
+{% endblock %}
+
+{% macro support_link(resource, label=None) -%}
+{%- if resource.url -%}
+<a class="ibt-quick-link" href="{{ resource.url | e }}" rel="noopener">{{ icon(resource.icon) }}{{ label or resource.label }}</a>
+{%- else -%}
+<span class="ibt-quick-link is-pending" title="{{ resource.pending }}">{{ icon(resource.icon) }}{{ label or resource.label }}</span>
+{%- endif -%}
+{%- endmacro %}
+
+{% block page_content %}
+{%- if tools %}
+<ul class="ibt-support-list">
+	{%- for tool in tools %}
+	<li class="ibt-support-entry" style="--tool-color: {{ (tool.brand_color or 'var(--accent)') | e }}">
+		<a class="ibt-support-tool" href="{{ tool.url | e }}">
+			{{ tool_icon(tool, 48) }}
+			<span>
+				<span class="ibt-row-title">{{ tool.app_name | e }}</span>
+				{{ status_badge(tool) }}
+			</span>
+		</a>
+		<div class="ibt-support-links">
+			{{ support_link(tool.resources.docs) }}
+			{{ support_link(tool.resources.demo) }}
+			{%- if tool.support_url %}
+			<a class="ibt-quick-link" href="{{ tool.support_url | e }}" rel="noopener">{{ icon("bug") }}{{ _("Issues") }}</a>
+			{%- endif %}
+			{%- if tool.chat_url %}
+			<a class="ibt-quick-link" href="{{ tool.chat_url | e }}" rel="noopener">{{ icon("message-circle") }}{{ (tool.chat_label or _("Chat")) | e }}</a>
+			{%- endif %}
+			{%- if tool.contact_email %}
+			<a class="ibt-quick-link" href="mailto:{{ tool.contact_email | e }}">{{ icon("mail") }}{{ _("Email") }}</a>
+			{%- endif %}
+		</div>
+	</li>
+	{%- endfor %}
+</ul>
+{%- endif %}
+
+<div class="ibt-support-columns">
+	<section class="ibt-section" aria-labelledby="general-heading">
+		<h2 id="general-heading">{{ _("Everything else") }}</h2>
+		<p>{{ _("Questions about IBTools, a tool your ministry needs that we have not built, or not sure where to ask: a volunteer reads every message.") }}</p>
+		<ul class="ibt-index ibt-contact-index">
+			<li>
+				<a class="ibt-row" href="/contact">
+					<span class="ibt-row-icon">{{ icon("message-circle") }}</span>
+					<span class="ibt-row-main">
+						<span class="ibt-row-title">{{ _("Contact form") }}</span>
+						<span class="ibt-row-text">{{ _("Write to us from this site.") }}</span>
+					</span>
+				</a>
+			</li>
+			{%- if settings.contact_email %}
+			<li>
+				<a class="ibt-row" href="mailto:{{ settings.contact_email | e }}">
+					<span class="ibt-row-icon">{{ icon("mail") }}</span>
+					<span class="ibt-row-main">
+						<span class="ibt-row-title">{{ settings.contact_email | e }}</span>
+						<span class="ibt-row-text">{{ _("Or email us directly.") }}</span>
+					</span>
+				</a>
+			</li>
+			{%- endif %}
+			{%- if settings.chat_url %}
+			<li>
+				<a class="ibt-row" href="{{ settings.chat_url | e }}" rel="noopener">
+					<span class="ibt-row-icon">{{ icon("users") }}</span>
+					<span class="ibt-row-main">
+						<span class="ibt-row-title">{{ _("Chat on {0}").format((settings.chat_label or _("the community chat")) | e) }}</span>
+						<span class="ibt-row-text">{{ _("Talk with the people behind IBTools.") }}</span>
+					</span>
+				</a>
+			</li>
+			{%- endif %}
+			{%- if settings.github_url %}
+			<li>
+				<a class="ibt-row" href="{{ settings.github_url | e }}" rel="noopener">
+					<span class="ibt-row-icon">{{ icon("github") }}</span>
+					<span class="ibt-row-main">
+						<span class="ibt-row-title">{{ _("IBTools on GitHub") }}</span>
+						<span class="ibt-row-text">{{ _("Every repository, every plan, in the open.") }}</span>
+					</span>
+				</a>
+			</li>
+			{%- endif %}
+		</ul>
+	</section>
+
+	<section class="ibt-section" aria-labelledby="report-heading">
+		<h2 id="report-heading">{{ _("Reporting a problem") }}</h2>
+		<p>{{ _("A good report gets a quick fix. Please include:") }}</p>
+		<ol class="ibt-steps">
+			<li>{{ _("Which tool, and where you saw the problem: the page address helps.") }}</li>
+			<li>{{ _("What you did, what you expected and what happened instead.") }}</li>
+			<li>{{ _("A screenshot, if it shows the problem.") }}</li>
+		</ol>
+		<p class="ibt-note">{{ _("Issue trackers are public. Leave out the names, contact details and records of the people in your ministry: describe them instead, or use the demo's sample data.") }}</p>
+	</section>
+</div>
+{% endblock %}

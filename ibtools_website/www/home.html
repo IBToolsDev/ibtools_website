@@ -1,0 +1,103 @@
+{% extends "templates/web.html" %}
+{% from "ibtools_website/templates/includes/ibtools/macros.html" import icon, turntable, tool_index, section_head %}
+
+{% block page_content %}
+<div class="ibt-home">
+
+	<section class="ibt-hero">
+		<div class="container ibt-hero-grid">
+			<div class="ibt-hero-text settle">
+				{%- if settings.hero_label %}
+				<p class="t-label ibt-kicker">{{ settings.hero_label | e }}</p>
+				{%- endif %}
+				<h1 class="t-title ibt-hero-title">{{ (settings.hero_title or _("Tools for the work of the ministry")) | e }}</h1>
+				{%- if settings.hero_text %}
+				<p class="ibt-lead">{{ settings.hero_text | e }}</p>
+				{%- endif %}
+				<div class="ibt-actions">
+					<a class="btn btn-primary btn-lg" href="/tools">{{ _("Explore the tools") }}</a>
+					<a class="btn btn-default btn-lg" href="#vision">{{ _("Our vision") }}</a>
+				</div>
+			</div>
+			<div class="ibt-hero-turntable">
+				{{ turntable(tools) }}
+			</div>
+		</div>
+	</section>
+
+	{%- if settings.scripture_text %}
+	<section class="container ibt-scripture" aria-label="{{ _('Scripture') }}">
+		<figure>
+			<blockquote class="t-scripture is-large">{{ settings.scripture_text | e }}</blockquote>
+			{%- if settings.scripture_reference %}
+			<figcaption class="t-label">{{ settings.scripture_reference | e }}</figcaption>
+			{%- endif %}
+		</figure>
+	</section>
+	{%- endif %}
+
+	<section class="container ibt-section" aria-labelledby="vision">
+		{{ section_head(_("Why IBTools"), (settings.vision_title or _("Our vision")) | e, (settings.vision_intro or "") | e, id="vision") }}
+		{%- if settings.principles %}
+		<ol class="ibt-principles">
+			{%- for principle in settings.principles %}
+			<li class="ibt-principle">
+				<span class="t-numeral ibt-principle-number" aria-hidden="true">{{ loop.index }}</span>
+				<h3 class="ibt-principle-title">{{ principle.title | e }}</h3>
+				{%- if principle.description %}
+				<p>{{ principle.description | e }}</p>
+				{%- endif %}
+				{%- if principle.scripture %}
+				<p class="t-label ibt-principle-scripture">{{ principle.scripture | e }}</p>
+				{%- endif %}
+			</li>
+			{%- endfor %}
+		</ol>
+		{%- endif %}
+	</section>
+
+	{%- if tools %}
+	<section class="container ibt-section" aria-labelledby="suite">
+		{{ section_head(_("The suite"), _("One family of tools"), _("Each tool stands on its own for the ministry it serves, and they are being built to work together: install one, or several on the same site."), id="suite") }}
+		{{ tool_index(tools) }}
+		<p class="ibt-more"><a href="/tools">{{ _("Compare every tool, with its documentation, demo and support") }}</a></p>
+	</section>
+	{%- endif %}
+
+	<section class="container ibt-section" aria-labelledby="foundation">
+		{{ section_head(_("How it is built"), _("A sound foundation"), id="foundation") }}
+		<ul class="ibt-columns">
+			<li>
+				{{ icon("code", "ibt-column-icon") }}
+				<h3>{{ _("Built on Frappe") }}</h3>
+				<p>{{ _("Every tool is a Frappe app: a desk for staff, a website and portal for members, roles and permissions, reports, email and a REST API come with it.") }}</p>
+			</li>
+			<li>
+				{{ icon("globe", "ibt-column-icon") }}
+				<h3>{{ _("Run it your way") }}</h3>
+				<p>{{ _("Host it on your own server, on a spare machine in the church office, or with Frappe Cloud. The software is the same either way.") }}</p>
+			</li>
+			<li>
+				{{ icon("users", "ibt-column-icon") }}
+				<h3>{{ _("Open to everyone") }}</h3>
+				<p>{{ _("The code, the issue trackers and the plans are public. Anyone can read them, suggest a change or lend a hand.") }}</p>
+			</li>
+		</ul>
+	</section>
+
+	<section class="ibt-invite" aria-labelledby="invite">
+		<div class="container ibt-invite-inner">
+			<div>
+				<p class="t-label">{{ _("Get involved") }}</p>
+				<h2 id="invite">{{ _("There is a place for you in this work") }}</h2>
+				<p>{{ _("Developers, testers, translators, writers and ministry leaders who know what their work needs: every tool is better for your help.") }}</p>
+			</div>
+			<div class="ibt-actions">
+				<a class="btn btn-primary btn-lg" href="/get-involved">{{ _("See how to help") }}</a>
+				<a class="btn btn-default btn-lg" href="/contact">{{ _("Contact us") }}</a>
+			</div>
+		</div>
+	</section>
+
+</div>
+{% endblock %}

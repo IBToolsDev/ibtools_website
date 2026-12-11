@@ -1,0 +1,315 @@
+{
+ "actions": [],
+ "allow_guest_to_view": 1,
+ "allow_rename": 0,
+ "autoname": "field:slug",
+ "creation": "2026-12-11 14:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "app_name",
+  "slug",
+  "category",
+  "status",
+  "column_break_main",
+  "published",
+  "display_order",
+  "brand_color",
+  "route",
+  "section_images",
+  "icon",
+  "column_break_images",
+  "logo",
+  "section_page",
+  "tagline",
+  "summary",
+  "audience",
+  "description",
+  "features",
+  "section_links",
+  "website_url",
+  "documentation_url",
+  "get_started_url",
+  "source_url",
+  "column_break_links",
+  "demo_url",
+  "demo_username",
+  "demo_password",
+  "demo_note",
+  "section_support",
+  "support_url",
+  "chat_url",
+  "chat_label",
+  "column_break_support",
+  "contact_email",
+  "support_note"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "app_name",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "App Name",
+   "reqd": 1
+  },
+  {
+   "description": "The app's page address: /tools/&lt;slug&gt;. Filled from the app name when left blank.",
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Slug",
+   "set_only_once": 1,
+   "unique": 1
+  },
+  {
+   "description": "A few words, such as Church management.",
+   "fieldname": "category",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Category"
+  },
+  {
+   "default": "Planned",
+   "description": "Preview: usable with a public demo. Planned: not started yet.",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Available\nPreview\nIn Development\nPlanned"
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Published"
+  },
+  {
+   "description": "Lower numbers come first on the home page, the Tools page and the menu.",
+   "fieldname": "display_order",
+   "fieldtype": "Int",
+   "label": "Display Order"
+  },
+  {
+   "description": "The app's color. Its page uses it for the accent.",
+   "fieldname": "brand_color",
+   "fieldtype": "Color",
+   "label": "Brand Color"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "Route",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_images",
+   "fieldtype": "Section Break",
+   "label": "Images"
+  },
+  {
+   "description": "Square app icon without the name, shown in lists and the turntable.",
+   "fieldname": "icon",
+   "fieldtype": "Attach Image",
+   "label": "Icon"
+  },
+  {
+   "fieldname": "column_break_images",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Square app icon with the name on it.",
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "section_page",
+   "fieldtype": "Section Break",
+   "label": "Page"
+  },
+  {
+   "description": "One short line under the app's name.",
+   "fieldname": "tagline",
+   "fieldtype": "Data",
+   "label": "Tagline"
+  },
+  {
+   "description": "Two sentences or so, for the home page and the Tools page.",
+   "fieldname": "summary",
+   "fieldtype": "Small Text",
+   "label": "Summary"
+  },
+  {
+   "fieldname": "audience",
+   "fieldtype": "Small Text",
+   "label": "Who It's For"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "About This App"
+  },
+  {
+   "description": "What the app does, or for a planned app, what it will do.",
+   "fieldname": "features",
+   "fieldtype": "Table",
+   "label": "Highlights",
+   "options": "IBTools App Feature"
+  },
+  {
+   "fieldname": "section_links",
+   "fieldtype": "Section Break",
+   "label": "Documentation and Demo"
+  },
+  {
+   "fieldname": "website_url",
+   "fieldtype": "Data",
+   "label": "App Website",
+   "options": "URL"
+  },
+  {
+   "fieldname": "documentation_url",
+   "fieldtype": "Data",
+   "label": "Documentation",
+   "options": "URL"
+  },
+  {
+   "description": "For example, the app's Frappe Marketplace listing.",
+   "fieldname": "get_started_url",
+   "fieldtype": "Data",
+   "label": "Install or Get Started",
+   "options": "URL"
+  },
+  {
+   "fieldname": "source_url",
+   "fieldtype": "Data",
+   "label": "Source Code",
+   "options": "URL"
+  },
+  {
+   "fieldname": "column_break_links",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "demo_url",
+   "fieldtype": "Data",
+   "label": "Demo Instance",
+   "options": "URL"
+  },
+  {
+   "depends_on": "demo_url",
+   "description": "Shown on the public page.",
+   "fieldname": "demo_username",
+   "fieldtype": "Data",
+   "label": "Demo Username"
+  },
+  {
+   "depends_on": "demo_url",
+   "description": "Shown on the public page: use a demo-only password.",
+   "fieldname": "demo_password",
+   "fieldtype": "Data",
+   "label": "Demo Password"
+  },
+  {
+   "depends_on": "demo_url",
+   "description": "For example, when the demo resets.",
+   "fieldname": "demo_note",
+   "fieldtype": "Small Text",
+   "label": "Demo Note"
+  },
+  {
+   "fieldname": "section_support",
+   "fieldtype": "Section Break",
+   "label": "Support and Contact"
+  },
+  {
+   "fieldname": "support_url",
+   "fieldtype": "Data",
+   "label": "Issue Tracker",
+   "options": "URL"
+  },
+  {
+   "fieldname": "chat_url",
+   "fieldtype": "Data",
+   "label": "Community Chat",
+   "options": "URL"
+  },
+  {
+   "depends_on": "chat_url",
+   "description": "For example, Discord or Matrix.",
+   "fieldname": "chat_label",
+   "fieldtype": "Data",
+   "label": "Chat Name"
+  },
+  {
+   "fieldname": "column_break_support",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "support_note",
+   "fieldtype": "Small Text",
+   "label": "Support Note"
+  }
+ ],
+ "has_web_view": 1,
+ "icon": "grid",
+ "index_web_pages_for_search": 1,
+ "is_published_field": "published",
+ "links": [],
+ "modified": "2026-12-11 15:10:00.000000",
+ "modified_by": "Administrator",
+ "module": "IBTools Website",
+ "name": "IBTools App",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Website Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 0,
+ "search_fields": "category,tagline",
+ "show_title_field_in_link": 1,
+ "sort_field": "display_order",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "app_name",
+ "track_changes": 1
+}

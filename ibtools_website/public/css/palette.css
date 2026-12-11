@@ -1,0 +1,100 @@
+/*
+  The IBTools palette: paper and ink.
+
+  These are Frappe's own Espresso tokens (--surface-*, --ink-*, --outline-*), the ones frappe-ui and
+  Frappe's website share, retuned with a warm chroma exactly as the Churchit member app retunes them
+  (churchit/frontend/src/style.css), so every Frappe part on the page reads as ink on paper unchanged.
+
+  This file is the whole theme. A new theme for the site is a copy of this file with other values:
+  keep the same token names, and keep --accent the one color that marks "now" and "do this". Each
+  tool's own page swaps --accent for that tool's color (site.css, .ibt-tool-page).
+*/
+:root,
+:root[data-theme="light"] {
+	--surface-base: oklch(0.985 0.007 85);
+	--surface-sidebar: oklch(0.966 0.009 85);
+	--surface-elevation-1: oklch(0.994 0.004 85);
+	--surface-elevation-2: oklch(0.994 0.004 85);
+	--surface-elevation-3: oklch(0.998 0.002 85);
+	--surface-gray-1: oklch(0.972 0.008 85);
+	--surface-gray-2: oklch(0.957 0.009 85);
+	--surface-gray-3: oklch(0.94 0.01 85);
+	--surface-gray-4: oklch(0.908 0.01 85);
+	--surface-gray-5: oklch(0.83 0.01 85);
+	--surface-gray-6: oklch(0.683 0.01 80);
+	--surface-gray-7: oklch(0.586 0.01 80);
+	--surface-gray-8: oklch(0.439 0.01 75);
+	--surface-gray-9: oklch(0.341 0.01 75);
+	--surface-gray-10: oklch(0.215 0.01 70);
+
+	--ink-base: oklch(0.985 0.007 85);
+	--ink-gray-1: oklch(0.94 0.008 85);
+	--ink-gray-2: oklch(0.908 0.008 85);
+	--ink-gray-3: oklch(0.83 0.008 85);
+	--ink-gray-4: oklch(0.66 0.01 80);
+	--ink-gray-5: oklch(0.535 0.01 80);
+	--ink-gray-6: oklch(0.439 0.01 75);
+	--ink-gray-7: oklch(0.341 0.01 75);
+	--ink-gray-8: oklch(0.215 0.01 70);
+	--ink-gray-9: oklch(0.175 0.01 70);
+
+	--outline-gray-1: oklch(0.915 0.01 85);
+	--outline-gray-2: oklch(0.88 0.01 85);
+	--outline-gray-3: oklch(0.83 0.01 85);
+	--outline-gray-4: oklch(0.683 0.01 80);
+	--outline-gray-5: oklch(0.586 0.01 80);
+	--outline-gray-6: oklch(0.439 0.01 75);
+	--outline-gray-7: oklch(0.341 0.01 75);
+	--outline-gray-8: oklch(0.215 0.01 70);
+	--outline-gray-9: oklch(0.175 0.01 70);
+	--outline-elevation-1: oklch(0.915 0.01 85);
+	--outline-elevation-2: oklch(0.915 0.01 85);
+
+	/* The one accent: "now" and "do this", never a status or a filled button. Churchit's own. */
+	--accent: #9b2f22;
+	color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+	--surface-base: oklch(0.205 0.006 70);
+	--surface-sidebar: oklch(0.185 0.006 70);
+	--surface-elevation-1: oklch(0.239 0.006 70);
+	--surface-elevation-2: oklch(0.26 0.006 70);
+	--surface-elevation-3: oklch(0.32 0.006 70);
+	--surface-gray-1: oklch(0.239 0.006 70);
+	--surface-gray-2: oklch(0.281 0.006 70);
+	--surface-gray-3: oklch(0.341 0.006 70);
+	--surface-gray-4: oklch(0.379 0.006 70);
+	--surface-gray-5: oklch(0.457 0.006 70);
+	--surface-gray-6: oklch(0.58 0.006 75);
+	--surface-gray-7: oklch(0.683 0.007 75);
+	--surface-gray-8: oklch(0.754 0.008 80);
+	--surface-gray-9: oklch(0.885 0.009 85);
+	--surface-gray-10: oklch(0.95 0.01 85);
+
+	--ink-base: oklch(0.205 0.006 70);
+	--ink-gray-1: oklch(0.26 0.006 70);
+	--ink-gray-2: oklch(0.341 0.006 70);
+	--ink-gray-3: oklch(0.42 0.006 70);
+	--ink-gray-4: oklch(0.58 0.007 75);
+	--ink-gray-5: oklch(0.645 0.008 75);
+	--ink-gray-6: oklch(0.72 0.008 80);
+	--ink-gray-7: oklch(0.79 0.009 80);
+	--ink-gray-8: oklch(0.885 0.01 85);
+	--ink-gray-9: oklch(0.95 0.01 85);
+
+	--outline-gray-1: oklch(0.3 0.006 70);
+	--outline-gray-2: oklch(0.36 0.006 70);
+	--outline-gray-3: oklch(0.4 0.006 70);
+	--outline-gray-4: oklch(0.457 0.006 70);
+	--outline-gray-5: oklch(0.58 0.007 75);
+	--outline-gray-6: oklch(0.683 0.008 80);
+	--outline-gray-7: oklch(0.94 0.01 85);
+	--outline-gray-8: oklch(0.96 0.01 85);
+	--outline-gray-9: oklch(0.975 0.01 85);
+	--outline-elevation-1: oklch(0.3 0.006 70);
+	--outline-elevation-2: oklch(0.36 0.006 70);
+
+	--accent: #f18a79;
+	color-scheme: dark;
+}

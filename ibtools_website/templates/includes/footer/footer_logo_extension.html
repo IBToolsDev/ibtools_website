@@ -1,0 +1,9 @@
+{#- Shadows Frappe's template of the same path: the brand and one line about IBTools open the
+    footer, beside its links (site.css lays them out). -#}
+<div class="footer-logo-extension ibt-footer-brand">
+	<img src="{{ footer_logo or '/assets/ibtools_website/images/ibtools-mark.svg' }}" alt="" width="36" height="36">
+	<div>
+		<p class="ibt-footer-name">{{ (ibt_site_name or "IBTools") | e }}</p>
+		<p class="ibt-footer-line">{{ _("Open-source tools for the work of the ministry, freely given.") }}</p>
+	</div>
+</div>
