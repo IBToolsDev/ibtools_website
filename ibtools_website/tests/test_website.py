@@ -59,3 +59,10 @@ class TestWebsite(IntegrationTestCase):
 		add_starter_content()
 		self.assertEqual(frappe.db.get_value("IBTools App", "churchit", "tagline"), "Edited by a person")
 		self.assertEqual(frappe.db.count("IBTools App", {"name": "churchit"}), 1)
+
+	def test_starter_content_fills_an_empty_field(self):
+		before = frappe.db.get_value("IBTools App", "campit", "summary")
+		self.addCleanup(frappe.db.set_value, "IBTools App", "campit", "summary", before)
+		frappe.db.set_value("IBTools App", "campit", "summary", "")
+		add_starter_content()
+		self.assertEqual(frappe.db.get_value("IBTools App", "campit", "summary"), before)

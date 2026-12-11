@@ -43,9 +43,23 @@ def add_starter_content():
 
 def add_tools(tools):
 	for tool in tools:
-		if frappe.db.exists("IBTools App", tool["slug"]):
+		if not frappe.db.exists("IBTools App", tool["slug"]):
+			frappe.get_doc({"doctype": "IBTools App", "published": 1, **tool}).insert(ignore_permissions=True)
 			continue
-		frappe.get_doc({"doctype": "IBTools App", "published": 1, **tool}).insert(ignore_permissions=True)
+		# A tool that is already there keeps every value an editor gave it; only empty fields are filled.
+		doc = frappe.get_doc("IBTools App", tool["slug"])
+		changed = False
+		for key, value in tool.items():
+			if key == "features":
+				if not doc.features:
+					for row in value:
+						doc.append("features", row)
+					changed = True
+			elif not doc.get(key):
+				doc.set(key, value)
+				changed = True
+		if changed:
+			doc.save(ignore_permissions=True)
 
 
 def add_settings(values):
