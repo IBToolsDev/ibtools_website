@@ -735,11 +735,14 @@ a.ibt-row:hover::after {
 	color: var(--accent);
 }
 .ibt-hero-title {
-	max-width: 15ch;
+	max-width: 17ch;
 	margin: 0;
 	font-size: 2.75rem;
 	color: var(--ink-gray-9);
 	text-wrap: balance;
+}
+.ibt-hero-title + .ibt-actions {
+	margin-top: 2rem;
 }
 .ibt-lead {
 	max-width: 36rem;

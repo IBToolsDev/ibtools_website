@@ -16,7 +16,7 @@ def get_context(context):
 	context.title = _("About IBTools")
 	context.no_breadcrumbs = True
 	context.metatags = {
-		"description": settings.mission_statement or settings.hero_text or "",
+		"description": settings.mission_statement or settings.hero_text or settings.hero_title or "",
 		"image": SOCIAL_IMAGE,
 	}
 	return context

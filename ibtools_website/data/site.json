@@ -1,10 +1,8 @@
 {
 	"settings": {
-		"hero_label": "Open-source software for ministry",
-		"hero_title": "Tools for the work of the ministry, freely given.",
-		"hero_text": "IBTools builds free, open-source software for churches, evangelism, camps, missionaries, mission agencies, Christian schools and Bible study, so that ministries spend less on software and more of their time on people.",
-		"scripture_text": "For the perfecting of the saints, for the work of the ministry, for the edifying of the body of Christ.",
-		"scripture_reference": "Ephesians 4:12",
+		"hero_title": "We build free and open-source tools for the ministry.",
+		"scripture_text": "For the perfecting of the saints, for the work of the ministry, for the edifying of the body of Christ:",
+		"scripture_reference": "Ephesians 4:12 (KJV)",
 		"vision_title": "Our vision",
 		"vision_intro": "Every ministry, however small, should have good tools for its work, and no ministry should have to pay for them twice: once in money and again in its people's time.",
 		"principles": [

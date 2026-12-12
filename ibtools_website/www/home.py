@@ -18,7 +18,7 @@ def get_context(context):
 	context.full_width = True
 	context.no_breadcrumbs = True
 	context.metatags = {
-		"description": settings.hero_text or "",
+		"description": settings.hero_text or settings.hero_title or "",
 		"image": SOCIAL_IMAGE,
 	}
 	return context
