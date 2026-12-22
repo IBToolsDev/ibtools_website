@@ -67,7 +67,15 @@
 		],
 		"documentation_url": "https://github.com/IBToolsDev/evangelizeit/tree/develop/docs",
 		"source_url": "https://github.com/IBToolsDev/evangelizeit",
-		"support_url": "https://github.com/IBToolsDev/evangelizeit/issues"
+		"support_url": "https://github.com/IBToolsDev/evangelizeit/issues",
+		"screenshots_url": "https://raw.githubusercontent.com/IBToolsDev/evangelizeit/develop/docs/assets/screenshots",
+		"screenshots": [
+			{"title": "Today", "image_name": "today", "caption": "The people to pray for today, and what comes next with each of them.", "desktop": 1, "mobile": 1},
+			{"title": "People", "image_name": "people", "caption": "A private list of friends, with the next step and what has happened so far.", "desktop": 1, "mobile": 1},
+			{"title": "Share", "image_name": "share", "caption": "Gospel pages to show in person or send as a link, and a library of tracts and books.", "desktop": 1, "mobile": 1},
+			{"title": "Follow-up", "image_name": "follow-up", "caption": "Everyone who answered, each given to one person for the first contact.", "desktop": 1, "mobile": 1},
+			{"title": "Numbers", "image_name": "numbers", "caption": "Totals for the whole church, with no names and no ranking.", "desktop": 1, "mobile": 1}
+		]
 	},
 	{
 		"app_name": "Campit",
@@ -121,7 +129,15 @@
 			{"title": "Funds and bookkeeping", "description": "Funds, budgets, expenses, reimbursements and giving statements, tied to a general ledger."}
 		],
 		"source_url": "https://github.com/IBToolsDev/missionsit",
-		"support_url": "https://github.com/IBToolsDev/missionsit/issues"
+		"support_url": "https://github.com/IBToolsDev/missionsit/issues",
+		"screenshots_url": "https://raw.githubusercontent.com/IBToolsDev/missionsit/develop/docs/assets/screenshots",
+		"screenshots": [
+			{"title": "Overview", "image_name": "overview", "caption": "What is waiting on a missionary today, across every module.", "desktop": 1, "mobile": 1},
+			{"title": "Deputation", "image_name": "deputation", "caption": "Church visits, support raised, and the churches to follow up with.", "desktop": 1, "mobile": 1},
+			{"title": "Trips", "image_name": "trips", "caption": "Short-term trips: the team, its training, flights and funds.", "desktop": 1, "mobile": 1},
+			{"title": "Web app", "image_name": "web-app", "caption": "The public website, with the missionaries and the next trips.", "desktop": 1, "mobile": 1},
+			{"title": "Prayer Wall", "image_name": "prayer-wall", "caption": "Requests that anyone can pray for, and a form to ask for prayer.", "desktop": 1, "mobile": 1}
+		]
 	},
 	{
 		"app_name": "Agencyit",

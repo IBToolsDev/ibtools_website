@@ -54,7 +54,9 @@
 				"description": "The gospel tracts and presentations a team uses, and who received them."
 			}
 		],
-		"documentation_url": ""
+		"documentation_url": "",
+		"screenshots_url": "",
+		"screenshots": []
 	},
 	"campit": {
 		"status": "Planned",
@@ -113,7 +115,9 @@
 				"title": "Furlough and tentmaking",
 				"description": "Furlough plans and goals, and the jobs a tentmaker missionary takes on the field."
 			}
-		]
+		],
+		"screenshots_url": "",
+		"screenshots": []
 	},
 	"bibleit": {
 		"status": "Planned",
