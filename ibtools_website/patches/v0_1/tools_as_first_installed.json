@@ -1,0 +1,90 @@
+{
+	"churchit": {
+		"summary": "People and families, events and check-ins, ministry teams, giving, a church website and a member app, in one open-source system for the local church.",
+		"description": "<p>Churchit keeps the records of a local church in one place and puts them to work: who belongs to the church and how they are connected, who is serving on Sunday, who checked in a child and who may collect them, what was given and to which fund.</p><p>Members get an app of their own for phones and computers, where they sign up for events, see their serving schedule, join groups, ask for prayer and read the bulletin. The church's public website comes with it, in the same look.</p>",
+		"features": [
+			{
+				"title": "People and families",
+				"description": "Person and family records, membership, follow-up workflows, smart lists and a Rolodex of the congregation."
+			},
+			{
+				"title": "Events, check-in and attendance",
+				"description": "Sign-ups with waitlists, a check-in station and self check-in kiosk, name tags and secure child pickup."
+			},
+			{
+				"title": "Ministry teams and groups",
+				"description": "Serving schedules and positions, and small groups that members join and lead from the member app."
+			},
+			{
+				"title": "Sermons, bulletins and study",
+				"description": "Sermons with a podcast feed, printed bulletins, a Bible reader and Bible memory practice."
+			},
+			{
+				"title": "Giving and finances",
+				"description": "Collections and donations by fund, pledges, giving statements and online giving through Stripe or PayPal."
+			},
+			{
+				"title": "Website and member app",
+				"description": "A public church website and a member app, set in one look the church picks, in light and dark."
+			}
+		]
+	},
+	"evangelizeit": {
+		"app_name": "Evangelizeit",
+		"status": "Planned",
+		"summary": "Personal evangelism tools for believers and soul-winning ministries: remember the people you witness to, plan visits and follow up faithfully.",
+		"audience": "Individual Christians, soul-winning teams and church outreach ministries.",
+		"description": "<p>Evangelizeit is for the Christian who wants to be faithful with every open door. It will keep the names of the people you have spoken with, what you talked about and when to go back, and help an outreach team share the work without losing anyone.</p>",
+		"features": [
+			{
+				"title": "People and conversations",
+				"description": "Who you spoke with, where, what was said and how they responded."
+			},
+			{
+				"title": "Visitation and routes",
+				"description": "Door-to-door areas and visit lists for a team, with what each visit found."
+			},
+			{
+				"title": "Follow-up reminders",
+				"description": "A nudge when it is time to call, visit or invite someone to church."
+			},
+			{
+				"title": "Tracts and presentations",
+				"description": "The gospel tracts and presentations a team uses, and who received them."
+			}
+		],
+		"documentation_url": ""
+	},
+	"missionsit": {
+		"app_name": "Missionsit",
+		"summary": "Supporters, pledges and giving, deputation, prayer letters and trips: the tools a missionary needs to raise support and report back home.",
+		"audience": "Missionaries on the field and on deputation, and the churches that send them.",
+		"description": "<p>Missionsit gives a missionary one place for the relationships behind their support: every church and supporter, every pledge and gift, every visit on deputation and every prayer letter sent home.</p>",
+		"features": [
+			{
+				"title": "Supporters and partnership",
+				"description": "Each supporter from first contact to active partner, with pledges, gifts and a timeline of every interaction."
+			},
+			{
+				"title": "Online giving and campaigns",
+				"description": "Donation pages with a fund picker, recurring gifts and project campaigns."
+			},
+			{
+				"title": "Deputation and church visits",
+				"description": "A shared church directory, a deputation schedule and the outcome of every visit."
+			},
+			{
+				"title": "Prayer letters and correspondence",
+				"description": "Prayer letters and email campaigns sent to supporter groups, with a log of every message."
+			},
+			{
+				"title": "Short-term trips",
+				"description": "Trip applications, participants and the support each participant has raised."
+			},
+			{
+				"title": "Furlough and tentmaking",
+				"description": "Furlough plans and goals, and the jobs a tentmaker missionary takes on the field."
+			}
+		]
+	}
+}

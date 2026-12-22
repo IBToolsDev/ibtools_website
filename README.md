@@ -19,9 +19,9 @@ Support page, all in the look that the Churchit member app and website share.
 | Tool | For | Page |
 | --- | --- | --- |
 | Churchit | Church management | `/tools/churchit` |
-| Evangelizeit | Personal evangelism | `/tools/evangelizeit` |
+| EvangelizeIT | Personal evangelism | `/tools/evangelizeit` |
 | Campit | Camp management | `/tools/campit` |
-| Missionsit | Missionary tools | `/tools/missionsit` |
+| MissionsIT | Missionary tools | `/tools/missionsit` |
 | Agencyit | Missionary agencies | `/tools/agencyit` |
 | Schoolit | School management | `/tools/schoolit` |
 | Bibleit | Bible study tools | `/tools/bibleit` |
