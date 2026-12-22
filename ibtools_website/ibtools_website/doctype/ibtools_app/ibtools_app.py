@@ -30,6 +30,9 @@ class IBToolsApp(WebsiteGenerator):
 		from ibtools_website.ibtools_website.doctype.ibtools_app_feature.ibtools_app_feature import (
 			IBToolsAppFeature,
 		)
+		from ibtools_website.ibtools_website.doctype.ibtools_app_screenshot.ibtools_app_screenshot import (
+			IBToolsAppScreenshot,
+		)
 
 		app_name: DF.Data
 		audience: DF.SmallText | None
@@ -51,6 +54,8 @@ class IBToolsApp(WebsiteGenerator):
 		logo: DF.AttachImage | None
 		published: DF.Check
 		route: DF.Data | None
+		screenshots: DF.Table[IBToolsAppScreenshot]
+		screenshots_url: DF.Data | None
 		slug: DF.Data | None
 		source_url: DF.Data | None
 		status: DF.Literal["Available", "Preview", "In Development", "Planned"]

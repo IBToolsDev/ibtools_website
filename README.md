@@ -19,9 +19,9 @@ Support page, all in the look that the Churchit member app and website share.
 | Tool | For | Page |
 | --- | --- | --- |
 | Churchit | Church management | `/tools/churchit` |
-| EvangelizeIT | Personal evangelism | `/tools/evangelizeit` |
+| Evangelizeit | Personal evangelism | `/tools/evangelizeit` |
 | Campit | Camp management | `/tools/campit` |
-| MissionsIT | Missionary tools | `/tools/missionsit` |
+| Missionsit | Missionary tools | `/tools/missionsit` |
 | Agencyit | Missionary agencies | `/tools/agencyit` |
 | Schoolit | School management | `/tools/schoolit` |
 | Bibleit | Bible study tools | `/tools/bibleit` |
@@ -50,6 +50,10 @@ Everything on the pages is data you edit in the desk, so no one needs to touch c
   links visitors need: documentation, demo (with a demo-only username and password, shown publicly), install,
   source code, issue tracker, chat and email. A tool's page lives at `/tools/<slug>`; the slug is set once and
   never changes, so links to the page never break. Untick **Published** to take a tool off the site.
+- **Screenshots** on an IBTools App come from the tool's own documentation, so nobody takes them twice. Set
+  **Screenshots Address** to the folder that holds them, and add a row for each screen. The files are named as
+  Churchit's `docs/screenshots.py` names them: `<image name>-<desktop|mobile>-<light|dark>.webp`. Pages load them
+  from that folder, so a retaken screenshot shows up by itself, and one that is gone leaves the page.
 - **IBTools Website Settings**: the home page's title and introduction, the verse under it, the vision and its
   principles, the mission statement, About Us, the statement of faith, and the contact links.
 - **Website Settings**: the navbar and footer links, as on any Frappe site. A navbar link to `/tools` with no

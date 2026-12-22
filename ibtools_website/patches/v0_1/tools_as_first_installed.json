@@ -27,10 +27,11 @@
 				"title": "Website and member app",
 				"description": "A public church website and a member app, set in one look the church picks, in light and dark."
 			}
-		]
+		],
+		"screenshots_url": "",
+		"screenshots": []
 	},
 	"evangelizeit": {
-		"app_name": "Evangelizeit",
 		"status": "Planned",
 		"summary": "Personal evangelism tools for believers and soul-winning ministries: remember the people you witness to, plan visits and follow up faithfully.",
 		"audience": "Individual Christians, soul-winning teams and church outreach ministries.",
@@ -55,8 +56,35 @@
 		],
 		"documentation_url": ""
 	},
+	"campit": {
+		"status": "Planned",
+		"summary": "Camp management for Christian camps and retreat centers: registrations, cabins, counselors, schedules and the safety of every camper, in one place.",
+		"audience": "Christian camps, retreat centers and church camp weeks.",
+		"description": "<p>Campit will carry a camp through its season: registrations and payments before camp, cabins and counselors as campers arrive, the daily schedule while camp runs, and who collected each child at the end.</p>",
+		"features": [
+			{
+				"title": "Registration and payments",
+				"description": "Online registration for each camp week, with deposits, discounts and balances."
+			},
+			{
+				"title": "Cabins and housing",
+				"description": "Cabin assignments that keep friends and age groups together."
+			},
+			{
+				"title": "Staff and counselors",
+				"description": "Applications, background checks and assignments for the summer staff."
+			},
+			{
+				"title": "Schedules and activities",
+				"description": "The daily schedule, services and activity rotations for each group."
+			},
+			{
+				"title": "Check-in, health forms and pickup",
+				"description": "Arrival check-in, health forms and allergies, and authorized pickup."
+			}
+		]
+	},
 	"missionsit": {
-		"app_name": "Missionsit",
 		"summary": "Supporters, pledges and giving, deputation, prayer letters and trips: the tools a missionary needs to raise support and report back home.",
 		"audience": "Missionaries on the field and on deputation, and the churches that send them.",
 		"description": "<p>Missionsit gives a missionary one place for the relationships behind their support: every church and supporter, every pledge and gift, every visit on deputation and every prayer letter sent home.</p>",
@@ -84,6 +112,33 @@
 			{
 				"title": "Furlough and tentmaking",
 				"description": "Furlough plans and goals, and the jobs a tentmaker missionary takes on the field."
+			}
+		]
+	},
+	"bibleit": {
+		"status": "Planned",
+		"summary": "Bible study tools for individuals, families and classes: a reader, reading plans, notes, cross references and Scripture memory.",
+		"description": "<p>Bibleit will help believers spend time in the Word: reading it through with a plan, studying a passage with cross references and notes, and hiding it in their hearts with Scripture memory.</p>",
+		"features": [
+			{
+				"title": "Bible reader",
+				"description": "A clean reader for the Scriptures on phones and computers."
+			},
+			{
+				"title": "Reading plans",
+				"description": "Plans to read through the Bible, alone or with a class."
+			},
+			{
+				"title": "Notes and cross references",
+				"description": "Notes on any verse, and the passages that shed light on it."
+			},
+			{
+				"title": "Scripture memory",
+				"description": "Verses to learn, with practice and review."
+			},
+			{
+				"title": "Classes and families",
+				"description": "Shared plans and memory verses for a class or a household."
 			}
 		]
 	}
