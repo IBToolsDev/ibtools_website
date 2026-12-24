@@ -132,10 +132,41 @@ def get_resources(tool):
 	]
 
 
+def get_screenshots(doc):
+	"""The tool's screenshots, loaded from its own documentation so that a retaken one shows up by itself.
+
+	Files are named the way churchit/docs/screenshots.py names them:
+	<image name>-<desktop|mobile>-<light|dark>.webp.
+	"""
+	base = (doc.screenshots_url or "").rstrip("/")
+	if not base:
+		return []
+	shots = []
+	for row in doc.screenshots:
+		devices = [
+			frappe._dict(
+				name=device,
+				alt=alt.format(doc.app_name, row.title),
+				images={
+					theme: f"{base}/{row.image_name}-{device}-{theme}.webp" for theme in ("light", "dark")
+				},
+			)
+			for device, alt in (
+				("desktop", _("{0}: {1} on a computer")),
+				("mobile", _("{0}: {1} on a phone")),
+			)
+			if row.get(device)
+		]
+		if devices:
+			shots.append(frappe._dict(title=row.title, caption=row.caption, devices=devices))
+	return shots
+
+
 def get_app_page_context(doc):
 	"""The context of a tool's page (/tools/<slug>), from its IBTools App record."""
 	tool = decorate(doc.as_dict())
 	tool.features = doc.features
+	tool.shots = get_screenshots(doc)
 	tool.description = doc.description
 	tool.audience = doc.audience
 	tool.demo_username = doc.demo_username
