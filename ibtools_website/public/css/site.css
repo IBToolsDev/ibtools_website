@@ -1332,6 +1332,79 @@ a.ibt-quick-link.is-primary:hover {
 	color: var(--ink-gray-9);
 }
 
+/* Screenshots from the tool's own documentation: the phone stands in front of the computer. */
+.ibt-shots {
+	display: grid;
+	gap: 2.5rem;
+}
+@media (min-width: 992px) {
+	.ibt-shots {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.ibt-shot:first-child {
+		grid-column: 1 / -1;
+	}
+}
+.ibt-shot {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+}
+.ibt-shot-stage {
+	display: grid;
+	align-items: end;
+}
+.ibt-shot-device {
+	grid-area: 1 / 1;
+}
+.ibt-shot-device img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--outline-gray-2);
+	border-radius: 8px;
+	background: var(--surface-gray-2);
+}
+.is-desktop img {
+	aspect-ratio: auto 16 / 10;
+}
+.is-pair .is-desktop {
+	margin: 0 8% 5% 0;
+}
+.ibt-shot-device.is-mobile {
+	justify-self: end;
+	width: 22%;
+}
+.ibt-shot-device.is-mobile img {
+	aspect-ratio: auto 390 / 844;
+	border-radius: 12px;
+	box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+}
+.ibt-shot-dark,
+[data-theme="dark"] .ibt-shot-light {
+	display: none;
+}
+[data-theme="dark"] .ibt-shot-dark {
+	display: block;
+}
+/* An image that no longer loads takes itself off the page (ibtools_app.html), and the empty frame follows. */
+.ibt-shot:not(:has(.ibt-shot-device)),
+.ibt-shots-section:not(:has(.ibt-shot-device)) {
+	display: none;
+}
+.ibt-shot figcaption {
+	margin-top: 0.875rem;
+}
+.page_content .ibt-shot h3 {
+	margin: 0 0 0.25rem;
+	font-size: 1.25rem;
+}
+.ibt-shot p {
+	margin: 0;
+	line-height: 1.6;
+	color: var(--ink-gray-7);
+}
+
 .ibt-features {
 	display: grid;
 	gap: 0 2.5rem;

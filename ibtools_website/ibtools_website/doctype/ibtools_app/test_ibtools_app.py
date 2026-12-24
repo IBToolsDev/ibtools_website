@@ -63,3 +63,16 @@ class TestIBToolsApp(IntegrationTestCase):
 		doc = self.make_tool(app_name="Test Toolit Hidden", published=0)
 		html = get_response_content(f"/{doc.route}", http_status_code=404)
 		self.assertNotIn("Test Toolit Hidden", html)
+
+	def test_screenshots_load_from_the_documentation(self):
+		base = "https://docs.example.com/screenshots"
+		row = {"title": "Home", "image_name": "home", "desktop": 1, "mobile": 0}
+		doc = self.make_tool(app_name="Test Toolit Shots", screenshots_url=f"{base}/", screenshots=[row])
+		html = get_response_content(f"/{doc.route}")
+		self.assertIn(f'src="{base}/home-desktop-light.webp"', html)
+		self.assertIn(f'src="{base}/home-desktop-dark.webp"', html)
+		self.assertNotIn("home-mobile", html)
+
+	def test_a_tool_without_screenshots_has_no_screenshots_section(self):
+		doc = self.make_tool(app_name="Test Toolit No Shots")
+		self.assertNotIn("screenshots-heading", get_response_content(f"/{doc.route}"))

@@ -26,6 +26,9 @@
   "audience",
   "description",
   "features",
+  "section_screenshots",
+  "screenshots_url",
+  "screenshots",
   "section_links",
   "website_url",
   "documentation_url",
@@ -165,6 +168,25 @@
    "options": "IBTools App Feature"
   },
   {
+   "fieldname": "section_screenshots",
+   "fieldtype": "Section Break",
+   "label": "Screenshots"
+  },
+  {
+   "description": "The folder of the app's documentation screenshots, such as https://raw.githubusercontent.com/meichthys/churchit/develop/docs/assets/screenshots. Pages load the images from there, so a retaken screenshot shows up by itself.",
+   "fieldname": "screenshots_url",
+   "fieldtype": "Data",
+   "label": "Screenshots Address",
+   "options": "URL"
+  },
+  {
+   "description": "Each needs a light and a dark image in that folder, named &lt;image name&gt;-&lt;desktop or mobile&gt;-&lt;light or dark&gt;.webp.",
+   "fieldname": "screenshots",
+   "fieldtype": "Table",
+   "label": "Screenshots",
+   "options": "IBTools App Screenshot"
+  },
+  {
    "fieldname": "section_links",
    "fieldtype": "Section Break",
    "label": "Documentation and Demo"
@@ -270,7 +292,7 @@
  "index_web_pages_for_search": 1,
  "is_published_field": "published",
  "links": [],
- "modified": "2026-12-11 15:10:00.000000",
+ "modified": "2026-12-22 23:30:00.000000",
  "modified_by": "Administrator",
  "module": "IBTools Website",
  "name": "IBTools App",

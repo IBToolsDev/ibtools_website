@@ -108,9 +108,36 @@
 	</section>
 	{%- endif %}
 
+	{%- if tool.shots %}
+	<section class="ibt-section ibt-shots-section" aria-labelledby="screenshots-heading">
+		<h2 id="screenshots-heading">{{ _("Screenshots") }}</h2>
+		<div class="ibt-shots">
+			{%- for shot in tool.shots %}
+			<figure class="ibt-shot">
+				<div class="ibt-shot-stage{% if shot.devices | length > 1 %} is-pair{% endif %}">
+					{%- for device in shot.devices %}
+					<div class="ibt-shot-device is-{{ device.name }}">
+						{%- for theme, url in device.images.items() %}
+						<a class="ibt-shot-{{ theme }}" href="{{ url | e }}" target="_blank" rel="noopener"><img src="{{ url | e }}" alt="{{ device.alt | e }}" loading="lazy" decoding="async" onerror="this.closest('.ibt-shot-device').remove()"></a>
+						{%- endfor %}
+					</div>
+					{%- endfor %}
+				</div>
+				<figcaption>
+					<h3>{{ shot.title | e }}</h3>
+					{%- if shot.caption %}
+					<p>{{ shot.caption | e }}</p>
+					{%- endif %}
+				</figcaption>
+			</figure>
+			{%- endfor %}
+		</div>
+	</section>
+	{%- endif %}
+
 	{%- if tool.features %}
 	<section class="ibt-section" aria-labelledby="features-heading">
-		<h2 id="features-heading">{{ _("What it will do") if tool.is_planned else _("What it does") }}</h2>
+		<h2 id="features-heading">{{ _("What it will do") if tool.is_planned else _("What it is being built to do") if tool.status == "In Development" else _("What it does") }}</h2>
 		<ul class="ibt-features">
 			{%- for feature in tool.features %}
 			<li>
