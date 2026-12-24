@@ -65,7 +65,7 @@
 			{"title": "Follow-up for leaders", "description": "Every reply that needs a first contact, assigned to one person and closed with an outcome."},
 			{"title": "Numbers without names", "description": "Totals for the last eight weeks, for the church or a team, that never name anyone."}
 		],
-		"documentation_url": "https://github.com/IBToolsDev/evangelizeit/tree/develop/docs",
+		"documentation_url": "https://github.com/IBToolsDev/evangelizeit/tree/develop/manual",
 		"source_url": "https://github.com/IBToolsDev/evangelizeit",
 		"support_url": "https://github.com/IBToolsDev/evangelizeit/issues",
 		"screenshots_url": "https://raw.githubusercontent.com/IBToolsDev/evangelizeit/develop/docs/assets/screenshots",
