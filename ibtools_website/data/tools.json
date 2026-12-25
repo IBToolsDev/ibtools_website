@@ -25,7 +25,12 @@
 		],
 		"website_url": "https://churchit.app",
 		"documentation_url": "https://docs.churchit.app/manual",
-		"get_started_url": "https://frappecloud.com/marketplace/apps/churchit",
+		"get_started_url": "https://churchit.app/getting-started.html",
+		"install_options": [
+			{"title": "Frappe Cloud", "best_for": "Anyone who does not want to run a server.", "cost": "A few dollars a month, paid to Frappe", "effort": "Click Install", "url": "https://cloud.frappe.io/marketplace/apps/churchit", "recommended": 0},
+			{"title": "Self-hosted with Docker", "best_for": "Running Churchit on your own machine: a spare computer, a mini-PC or a rented server.", "cost": "Free", "effort": "One command", "url": "https://churchit.app/getting-started.html#install", "recommended": 1},
+			{"title": "Existing Frappe bench", "best_for": "Admins who already run Frappe, or want other Frappe apps alongside Churchit.", "cost": "Free", "effort": "A few commands", "url": "https://churchit.app/getting-started.html#tab-existing-frappe-bench-pilot", "recommended": 0}
+		],
 		"source_url": "https://github.com/meichthys/churchit",
 		"demo_url": "https://demo.churchit.app/login",
 		"demo_username": "demo@demo.com",

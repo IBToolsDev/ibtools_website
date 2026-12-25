@@ -76,3 +76,25 @@ class TestIBToolsApp(IntegrationTestCase):
 	def test_a_tool_without_screenshots_has_no_screenshots_section(self):
 		doc = self.make_tool(app_name="Test Toolit No Shots")
 		self.assertNotIn("screenshots-heading", get_response_content(f"/{doc.route}"))
+
+	def test_get_started_shows_every_way_to_install(self):
+		doc = self.make_tool(
+			app_name="Test Toolit Install",
+			get_started_url="https://docs.example.com/install",
+			install_options=[
+				{"title": "Hosted", "url": "https://cloud.example.com/toolit", "cost": "A few dollars"},
+				{"title": "Own server", "url": "https://docs.example.com/docker", "recommended": 1},
+			],
+		)
+		html = get_response_content(f"/{doc.route}")
+		self.assertIn('href="#get-started"', html)
+		for text in ("https://cloud.example.com/toolit", "https://docs.example.com/docker", "A few dollars"):
+			self.assertIn(text, html)
+		self.assertEqual(html.count("Recommended"), 1)
+		self.assertIn("https://docs.example.com/install", html)
+
+	def test_a_tool_with_only_an_address_links_straight_to_it(self):
+		doc = self.make_tool(app_name="Test Toolit Link", get_started_url="https://docs.example.com/install")
+		html = get_response_content(f"/{doc.route}")
+		self.assertIn("https://docs.example.com/install", html)
+		self.assertNotIn("get-started-heading", html)

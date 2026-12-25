@@ -167,6 +167,7 @@ def get_app_page_context(doc):
 	tool = decorate(doc.as_dict())
 	tool.features = doc.features
 	tool.shots = get_screenshots(doc)
+	tool.install_options = doc.install_options
 	tool.description = doc.description
 	tool.audience = doc.audience
 	tool.demo_username = doc.demo_username

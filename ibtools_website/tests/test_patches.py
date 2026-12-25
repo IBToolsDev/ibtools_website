@@ -7,7 +7,7 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 from ibtools_website.install import _load, add_starter_content
-from ibtools_website.patches.v0_1 import tools_stand_alone, update_tool_details
+from ibtools_website.patches.v0_1 import churchit_install_options, tools_stand_alone, update_tool_details
 
 
 class TestUpdateToolDetails(IntegrationTestCase):
@@ -71,3 +71,28 @@ class TestToolsStandAlone(IntegrationTestCase):
 	def test_a_new_site_starts_with_the_new_sentence(self):
 		descriptions = [row["description"] for row in _load("site.json")["settings"]["principles"]]
 		self.assertIn(tools_stand_alone.NEW, descriptions)
+
+
+class TestChurchitInstallOptions(IntegrationTestCase):
+	def set_up_churchit(self, options, url):
+		doc = frappe.get_doc("IBTools App", "churchit")
+		doc.set("install_options", options)
+		doc.get_started_url = url
+		doc.save()
+		churchit_install_options.execute()
+		return doc.reload()
+
+	def test_the_three_ways_are_added(self):
+		doc = self.set_up_churchit([], churchit_install_options.OLD_URL)
+		self.assertEqual(len(doc.install_options), 3)
+		self.assertEqual(doc.get_started_url, "https://churchit.app/getting-started.html")
+
+	def test_an_edited_address_stays(self):
+		doc = self.set_up_churchit([], "https://example.com/start")
+		self.assertEqual(len(doc.install_options), 3)
+		self.assertEqual(doc.get_started_url, "https://example.com/start")
+
+	def test_ways_an_editor_added_stay(self):
+		own = {"title": "Own way", "url": "https://example.com/own"}
+		doc = self.set_up_churchit([own], churchit_install_options.OLD_URL)
+		self.assertEqual([row.title for row in doc.install_options], ["Own way"])
