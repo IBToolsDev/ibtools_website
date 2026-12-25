@@ -1445,6 +1445,73 @@ a.ibt-quick-link.is-primary:hover {
 	color: var(--ink-gray-7);
 }
 
+/* The ways to install a tool, side by side. The whole entry opens the link. */
+.ibt-install-section {
+	scroll-margin-top: 5rem;
+}
+.ibt-installs {
+	display: grid;
+	gap: 0 2.5rem;
+	margin: 1.75rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+@media (min-width: 992px) {
+	.ibt-installs {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+.ibt-install {
+	position: relative;
+	padding: 1.25rem 0 1.5rem;
+	border-top: 2px solid var(--ink-gray-8);
+}
+.page_content .ibt-install-title {
+	display: inline;
+	margin: 0 0.5rem 0 0;
+	font-size: 1.25rem;
+}
+.ibt-install-title a {
+	color: var(--ink-gray-9);
+	text-decoration: none;
+}
+.ibt-install-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+.ibt-install-title a:hover {
+	text-decoration: underline;
+	text-decoration-color: var(--accent);
+	text-underline-offset: 0.2em;
+}
+.ibt-install p {
+	margin: 0.5rem 0 0;
+	line-height: 1.6;
+	color: var(--ink-gray-7);
+}
+.ibt-install dl {
+	margin: 0.875rem 0 0;
+	font-size: 0.875rem;
+}
+.ibt-install dl > div {
+	display: flex;
+	gap: 0.75rem;
+	padding: 0.25rem 0;
+}
+.ibt-install dt {
+	flex: 0 0 3.5rem;
+	font-weight: 500;
+	color: var(--ink-gray-6);
+}
+.ibt-install dd {
+	margin: 0;
+	color: var(--ink-gray-9);
+}
+.ibt-install-guide {
+	margin: 0.5rem 0 0;
+}
+
 /* The rest of the suite, as a shelf of icons. */
 .ibt-shelf {
 	display: grid;

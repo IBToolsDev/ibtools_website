@@ -54,6 +54,10 @@ Everything on the pages is data you edit in the desk, so no one needs to touch c
   **Screenshots Address** to the folder that holds them, and add a row for each screen. The files are named as
   Churchit's `docs/screenshots.py` names them: `<image name>-<desktop|mobile>-<light|dark>.webp`. Pages load them
   from that folder, so a retaken screenshot shows up by itself, and one that is gone leaves the page.
+- **Ways to Get Started** on an IBTools App are the ways to install it (Churchit has three: Frappe Cloud, Docker and
+  an existing Frappe bench), each with who it suits, its cost, its effort and a link. They show side by side on
+  the tool's page, and its "Get started" button leads to them. Without any, the button opens the tool's own
+  Get Started address.
 - **IBTools Website Settings**: the home page's title and introduction, the verse under it, the vision and its
   principles, the mission statement, About Us, the statement of faith, and the contact links.
 - **Website Settings**: the navbar and footer links, as on any Frappe site. A navbar link to `/tools` with no

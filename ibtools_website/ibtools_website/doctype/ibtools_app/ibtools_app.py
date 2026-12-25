@@ -30,6 +30,9 @@ class IBToolsApp(WebsiteGenerator):
 		from ibtools_website.ibtools_website.doctype.ibtools_app_feature.ibtools_app_feature import (
 			IBToolsAppFeature,
 		)
+		from ibtools_website.ibtools_website.doctype.ibtools_app_install_option.ibtools_app_install_option import (
+			IBToolsAppInstallOption,
+		)
 		from ibtools_website.ibtools_website.doctype.ibtools_app_screenshot.ibtools_app_screenshot import (
 			IBToolsAppScreenshot,
 		)
@@ -51,6 +54,7 @@ class IBToolsApp(WebsiteGenerator):
 		features: DF.Table[IBToolsAppFeature]
 		get_started_url: DF.Data | None
 		icon: DF.AttachImage | None
+		install_options: DF.Table[IBToolsAppInstallOption]
 		logo: DF.AttachImage | None
 		published: DF.Check
 		route: DF.Data | None

@@ -1,0 +1,78 @@
+{
+ "actions": [],
+ "creation": "2026-12-25 21:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "best_for",
+  "cost",
+  "effort",
+  "url",
+  "recommended"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "columns": 3,
+   "description": "Who this way suits, such as: Anyone who does not want to run a server.",
+   "fieldname": "best_for",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Best For"
+  },
+  {
+   "columns": 1,
+   "description": "Such as Free, or A few dollars a month.",
+   "fieldname": "cost",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Cost"
+  },
+  {
+   "columns": 1,
+   "description": "Such as One command.",
+   "fieldname": "effort",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Effort"
+  },
+  {
+   "columns": 2,
+   "description": "Where this way starts: an install page or its instructions.",
+   "fieldname": "url",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Address",
+   "options": "URL",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "default": "0",
+   "fieldname": "recommended",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Recommended"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-25 21:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "IBTools Website",
+ "name": "IBTools App Install Option",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

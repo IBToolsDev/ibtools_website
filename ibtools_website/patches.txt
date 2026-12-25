@@ -7,3 +7,4 @@
 ibtools_website.patches.v0_1.home_header_and_kjv
 ibtools_website.patches.v0_1.update_tool_details
 ibtools_website.patches.v0_1.tools_stand_alone
+ibtools_website.patches.v0_1.churchit_install_options

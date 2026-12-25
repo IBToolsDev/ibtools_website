@@ -28,12 +28,14 @@
 {% endblock %}
 
 {% block header_actions %}
-{%- if tool.demo_url or tool.get_started_url or tool.website_url %}
+{%- if tool.demo_url or tool.install_options or tool.get_started_url or tool.website_url %}
 <div class="ibt-actions">
 	{%- if tool.demo_url %}
 	<a class="btn btn-primary btn-lg" href="{{ tool.demo_url | e }}" rel="noopener">{{ _("Try the demo") }}</a>
 	{%- endif %}
-	{%- if tool.get_started_url %}
+	{%- if tool.install_options %}
+	<a class="btn btn-default btn-lg" href="#get-started">{{ _("Get started") }}</a>
+	{%- elif tool.get_started_url %}
 	<a class="btn btn-default btn-lg" href="{{ tool.get_started_url | e }}" rel="noopener">{{ _("Get started") }}</a>
 	{%- endif %}
 	{%- if tool.website_url %}
@@ -148,6 +150,39 @@
 			</li>
 			{%- endfor %}
 		</ul>
+	</section>
+	{%- endif %}
+
+	{%- if tool.install_options %}
+	<section class="ibt-section ibt-install-section" id="get-started" aria-labelledby="get-started-heading">
+		<h2 id="get-started-heading">{{ _("Get started") }}</h2>
+		<p class="ibt-section-intro">{{ _("Pick the way that fits you. {0} is the same on every one; what changes is who looks after the server.").format(tool.app_name | e) }}</p>
+		<ul class="ibt-installs">
+			{%- for option in tool.install_options %}
+			<li class="ibt-install">
+				<h3 class="ibt-install-title"><a href="{{ option.url | e }}" rel="noopener">{{ option.title | e }}</a></h3>
+				{%- if option.recommended %}
+				<span class="ibt-status">{{ _("Recommended") }}</span>
+				{%- endif %}
+				{%- if option.best_for %}
+				<p>{{ option.best_for | e }}</p>
+				{%- endif %}
+				{%- if option.cost or option.effort %}
+				<dl>
+					{%- if option.cost %}
+					<div><dt>{{ _("Cost") }}</dt><dd>{{ option.cost | e }}</dd></div>
+					{%- endif %}
+					{%- if option.effort %}
+					<div><dt>{{ _("Effort") }}</dt><dd>{{ option.effort | e }}</dd></div>
+					{%- endif %}
+				</dl>
+				{%- endif %}
+			</li>
+			{%- endfor %}
+		</ul>
+		{%- if tool.get_started_url %}
+		<p class="ibt-install-guide"><a href="{{ tool.get_started_url | e }}" rel="noopener">{{ _("Read the full installation guide") }}</a></p>
+		{%- endif %}
 	</section>
 	{%- endif %}
 
